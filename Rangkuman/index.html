@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal pembelajaran HTML dan CSS dengan penjelasan detail">
+    <meta name="keywords" content="HTML, CSS, Belajar, Frontend, Web Development, Tutorial">
+    <meta name="author" content="Web Learner">
+    <title>Belajar HTML & CSS - Dengan Penjelasan Lengkap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: #fff;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+            color: #764ba2;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        section p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        /* Layout untuk Code & Explanation */
+        .code-explanation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: start;
+        }
+
+        .code-section {
+            background: #1e1e1e;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .code-section h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        code {
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Syntax Highlighting */
+        .tag {
+            color: #ce9178;
+        }
+
+        .attr {
+            color: #9cdcfe;
+        }
+
+        .value {
+            color: #ce9178;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .property {
+            color: #9cdcfe;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .keyword {
+            color: #569cd6;
+        }
+
+        .explanation-section {
+            background: #f0f4ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .explanation-section h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .explanation-section p {
+            color: #444;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .explanation-section ul {
+            margin-left: 1.5rem;
+            color: #444;
+        }
+
+        .explanation-section li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .highlight-key {
+            background: #fffacd;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #d4af37;
+        }
+
+        .example-box {
+            background: #fff9e6;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            border: 2px solid #ffc107;
+        }
+
+        .example-box strong {
+            color: #ff6b6b;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 3px solid #667eea;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        .tip-box strong {
+            color: #2e7d32;
+        }
+
+        @media (max-width: 1024px) {
+            .code-explanation {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌐 Belajar HTML & CSS</h1>
+        <nav>
+            <ul>
+                <li><a href="#struktur">Struktur HTML</a></li>
+                <li><a href="#css-basic">CSS Dasar</a></li>
+                <li><a href="#styling">Styling Lanjutan</a></li>
+                <li><a href="#typography">Typography</a></li>
+                <li><a href="#colors">Warna & Gradien</a></li>
+                <li><a href="#grid">CSS Grid</a></li>
+                <li><a href="#pseudo">Pseudo Class</a></li>
+                <li><a href="#forms">Form Styling</a></li>
+                <li><a href="#positioning">Positioning</a></li>
+                <li><a href="#transform-animation">Transform & Animation</a></li>
+                <li><a href="#display">Display Property</a></li>
+                <li><a href="#overflow">Overflow</a></li>
+                <li><a href="#borders-shadows">Borders & Shadows</a></li>
+                <li><a href="#css-variables">CSS Variables</a></li>
+                <li><a href="#advanced-selectors">Advanced Selectors</a></li>
+                <li><a href="#backgrounds">Backgrounds</a></li>
+                <li><a href="#filters">Filters & Effects</a></li>
+                <li><a href="#accessibility">Accessibility</a></li>
+                <li><a href="#best-practices">Best Practices</a></li>
+                <li><a href="#responsive">Responsive Design</a></li>
+                <li><a href="#semantic-html">Semantic HTML</a></li>
+                <li><a href="#data-attributes">Data Attributes</a></li>
+                <li><a href="#box-model-deep">Box Model</a></li>
+                <li><a href="#print-styles">Print Styles</a></li>
+                <li><a href="#advanced-layout">Advanced Layout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Bagian 1: Struktur HTML Dasar -->
+        <section id="struktur">
+            <h2>📝 Struktur HTML Dasar</h2>
+            
+            <h3>1. Doctype dan Tag HTML</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="tag">&lt;!DOCTYPE html&gt;</span><br>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="string">"id"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;...<br>
+&nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;body&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;...<br>
+&nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span><br>
+<span class="tag">&lt;/html&gt;</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan</h4>
+                    <p><span class="highlight-key">DOCTYPE</span> memberitahu browser bahwa ini adalah dokumen HTML5.</p>
+                    <p><span class="highlight-key">&lt;html&gt;</span> adalah tag root (akar) yang membungkus seluruh halaman.</p>
+                    <p><span class="highlight-key">lang="id"</span> menunjukkan bahwa halaman menggunakan bahasa Indonesia (berguna untuk SEO dan aksesibilitas).</p>
+                    <p><span class="highlight-key">&lt;head&gt;</span> berisi informasi tentang halaman (metadata, judul, link CSS).</p>
+                    <p><span class="highlight-key">&lt;body&gt;</span> berisi konten yang akan ditampilkan di browser.</p>
+                    <div class="example-box">
+                        <strong>💡 Contoh:</strong> Struktur ini wajib ada di setiap halaman HTML!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Meta Tags dan Head</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="tag">&lt;head&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="string">"UTF-8"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="string">"viewport"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">content</span>=<span class="string">"width=device-width"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>Judul Halaman<span class="tag">&lt;/title&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="string">"stylesheet"</span> <span class="attr">href</span>=<span class="string">"style.css"</span><span class="tag">&gt;</span><br>
+<span class="tag">&lt;/head&gt;</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan</h4>
+                    <p><span class="highlight-key">charset="UTF-8"</span> memastikan karakter special dan bahasa lain ditampilkan dengan benar.</p>
+                    <p><span class="highlight-key">viewport</span> membuat halaman responsif di perangkat mobile.</p>
+                    <p><span class="highlight-key">&lt;title&gt;</span> adalah judul yang muncul di tab browser dan hasil pencarian Google.</p>
+                    <p><span class="highlight-key">&lt;link&gt;</span> menghubungkan file CSS eksternal ke HTML.</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Meta viewport sangat penting untuk membuat website responsive!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 2: CSS Dasar -->
+        <section id="css-basic">
+            <h2>🎨 CSS Dasar</h2>
+            
+            <h3>1. Selector dan Properties</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Selector Element */</span><br>
+<span class="keyword">p</span> {<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">blue</span>;<br>
+&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">16px</span>;<br>
+&nbsp;&nbsp;<span class="property">margin</span>: <span class="number">10px</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Selector Class */</span><br>
+<span class="keyword">.highlight</span> {<br>
+&nbsp;&nbsp;<span class="property">background-color</span>: <span class="string">yellow</span>;<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">5px</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Selector ID */</span><br>
+<span class="keyword">#header</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">navy</span>;<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">white</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan</h4>
+                    <p><span class="highlight-key">Element Selector</span> (p, h1, div) menargetkan semua elemen jenis tersebut.</p>
+                    <p><span class="highlight-key">Class Selector</span> (.highlight) menargetkan elemen dengan class tertentu, bisa digunakan berkali-kali.</p>
+                    <p><span class="highlight-key">ID Selector</span> (#header) menargetkan elemen dengan ID unik, hanya digunakan sekali.</p>
+                    <p>Setiap CSS memiliki:</p>
+                    <ul>
+                        <li><strong>Property:</strong> apa yang ingin diubah (color, font-size, dsb)</li>
+                        <li><strong>Value:</strong> nilai perubahan (blue, 16px, dsb)</li>
+                    </ul>
+                    <div class="example-box">
+                        <strong>⚡ Prioritas:</strong> ID &gt; Class &gt; Element
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Box Model</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.box</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* Konten */</span><br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">200px</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="number">100px</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="comment">/* Padding = ruang dalam */</span><br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">20px</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="comment">/* Border = garis pembatas */</span><br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="number">2px</span> <span class="string">solid</span> <span class="string">black</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="comment">/* Margin = jarak ke luar */</span><br>
+&nbsp;&nbsp;<span class="property">margin</span>: <span class="number">10px</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Box Model</h4>
+                    <p>Setiap elemen HTML memiliki 4 lapisan (dari dalam ke luar):</p>
+                    <ul>
+                        <li><strong>Content:</strong> konten sebenarnya (text, gambar)</li>
+                        <li><strong>Padding:</strong> ruang transparan di DALAM border</li>
+                        <li><strong>Border:</strong> garis pembatas di sekitar padding</li>
+                        <li><strong>Margin:</strong> ruang transparan di LUAR border</li>
+                    </ul>
+                    <div class="example-box">
+                        <strong>📐 Rumus Total Width:</strong><br>
+                        Total = Content + Padding + Border + Margin
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Gunakan <span class="highlight-key">box-sizing: border-box</span> agar lebih mudah menghitung ukuran!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 4: Responsive Design -->
+        <section id="responsive">
+            
+            <h3>1. Flexbox untuk Layout</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.container</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">flex</span>;<br>
+&nbsp;&nbsp;<span class="property">justify-content</span>: <span class="string">space-between</span>;<br>
+&nbsp;&nbsp;<span class="property">align-items</span>: <span class="string">center</span>;<br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="property">flex-wrap</span>: <span class="string">wrap</span>;<br>
+}<br>
+<br>
+<span class="keyword">.item</span> {<br>
+&nbsp;&nbsp;<span class="property">flex</span>: <span class="number">1</span>;<br>
+&nbsp;&nbsp;<span class="property">min-width</span>: <span class="number">200px</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Flexbox</h4>
+                    <p><span class="highlight-key">display: flex</span> mengaktifkan Flexbox layout.</p>
+                    <p><span class="highlight-key">justify-content</span> mengatur elemen secara horizontal (left-right).</p>
+                    <p><span class="highlight-key">align-items</span> mengatur elemen secara vertikal (top-bottom).</p>
+                    <p><span class="highlight-key">gap</span> memberi jarak antar elemen.</p>
+                    <p><span class="highlight-key">flex-wrap</span> membuat elemen pindah baris jika tidak cukup ruang.</p>
+                    <div class="example-box">
+                        <strong>🎯 Nilai justify-content:</strong> flex-start, flex-end, center, space-between, space-around
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Flexbox sangat berguna untuk membuat navigasi dan layout responsif!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Gradien dan Efek</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.gradient-box</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">linear-gradient</span>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="number">135deg</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">#667eea</span> <span class="number">0%</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">#764ba2</span> <span class="number">100%</span><br>
+&nbsp;&nbsp;);<br>
+&nbsp;&nbsp;<span class="property">box-shadow</span>: <span class="number">0</span> <span class="number">5px</span> <span class="number">20px</span> rgba(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.1</span>);<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="number">10px</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="string">transform</span> <span class="number">0.3s</span> <span class="string">ease</span>;<br>
+}<br>
+<br>
+<span class="keyword">.gradient-box:hover</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">scale</span>(<span class="number">1.05</span>);<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Efek</h4>
+                    <p><span class="highlight-key">linear-gradient</span> membuat gradien warna dengan arah (135deg = diagonal).</p>
+                    <p><span class="highlight-key">box-shadow</span> memberi bayangan pada elemen (offset-x, offset-y, blur, warna).</p>
+                    <p><span class="highlight-key">border-radius</span> membuat sudut elemen melengkung.</p>
+                    <p><span class="highlight-key">transition</span> membuat perubahan animasi (property, durasi, timing).</p>
+                    <p><span class="highlight-key">:hover</span> adalah pseudo-class yang mendeteksi mouse menunjuk elemen.</p>
+                    <div class="example-box">
+                        <strong>🎬 Animasi Smooth:</strong> transform: scale() membuat elemen membesar/mengecil dengan mulus
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 4: Typography -->
+        <section id="typography">
+            <h2>🔤 Typography & Font</h2>
+            
+            <h3>1. Font Properties</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">body</span> {<br>
+&nbsp;&nbsp;<span class="property">font-family</span>: <span class="string">'Segoe UI', Tahoma, sans-serif</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Fallback fonts jika 1st tidak tersedia */</span><br>
+&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">16px</span>;<br>
+&nbsp;&nbsp;<span class="property">font-weight</span>: <span class="number">400</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* 400=normal, 700=bold */</span><br>
+&nbsp;&nbsp;<span class="property">line-height</span>: <span class="number">1.6</span>;<br>
+&nbsp;&nbsp;<span class="property">font-style</span>: <span class="string">normal</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* normal, italic, oblique */</span><br>
+}<br>
+<br>
+<span class="keyword">h1</span> {<br>
+&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">2.5rem</span>;<br>
+&nbsp;&nbsp;<span class="property">font-weight</span>: <span class="number">700</span>;<br>
+&nbsp;&nbsp;<span class="property">letter-spacing</span>: <span class="number">2px</span>;<br>
+&nbsp;&nbsp;<span class="property">text-transform</span>: <span class="string">uppercase</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Typography</h4>
+                    <p><span class="highlight-key">font-family</span> menetapkan jenis font, gunakan 2-3 font fallback.</p>
+                    <p><span class="highlight-key">font-size</span> ukuran font (px, rem, em, %).</p>
+                    <p><span class="highlight-key">font-weight</span> ketebalan font (100-900, normal=400, bold=700).</p>
+                    <p><span class="highlight-key">line-height</span> jarak antar baris, 1.6 bagus untuk readability.</p>
+                    <p><span class="highlight-key">letter-spacing</span> jarak antar huruf.</p>
+                    <p><span class="highlight-key">text-transform</span> mengubah case teks (uppercase, lowercase, capitalize).</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Sans-serif (Segoe UI, Arial) lebih mudah dibaca di layar daripada Serif!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Text Styling & Alignment</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">p</span> {<br>
+&nbsp;&nbsp;<span class="property">text-align</span>: <span class="string">justify</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* left, right, center, justify */</span><br>
+&nbsp;&nbsp;<span class="property">text-decoration</span>: <span class="string">underline</span>;<br>
+&nbsp;&nbsp;<span class="property">text-indent</span>: <span class="number">2rem</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Indent baris pertama */</span><br>
+&nbsp;&nbsp;<span class="property">word-spacing</span>: <span class="number">5px</span>;<br>
+&nbsp;&nbsp;<span class="property">text-shadow</span>: <span class="number">2px</span> <span class="number">2px</span> <span class="number">4px</span> rgba(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.3</span>);<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">#333</span>;<br>
+}<br>
+<br>
+<span class="keyword">a</span> {<br>
+&nbsp;&nbsp;<span class="property">text-decoration</span>: <span class="string">none</span>;<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">#0066cc</span>;<br>
+}<br>
+<br>
+<span class="keyword">a:hover</span> {<br>
+&nbsp;&nbsp;<span class="property">text-decoration</span>: <span class="string">underline</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Text Styling</h4>
+                    <p><span class="highlight-key">text-align</span> mengatur alignment teks (left, right, center, justify).</p>
+                    <p><span class="highlight-key">text-decoration</span> garis pada teks (none, underline, overline, line-through).</p>
+                    <p><span class="highlight-key">text-indent</span> indentasi baris pertama paragraf.</p>
+                    <p><span class="highlight-key">word-spacing</span> jarak antar kata.</p>
+                    <p><span class="highlight-key">text-shadow</span> bayangan pada teks (offset-x, offset-y, blur, warna).</p>
+                    <div class="example-box">
+                        <strong>✅ Best Practice:</strong> Hapus underline dari link dengan text-decoration: none, lalu tambahkan hover effect!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 5: Warna & Gradien -->
+        <section id="colors">
+            <h2>🎨 Warna & Gradien</h2>
+            
+            <h3>1. Warna dalam CSS</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.box</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* Named colors */</span><br>
+&nbsp;&nbsp;<span class="property">background-color</span>: <span class="string">red</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="comment">/* Hex colors (0-F) */</span><br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">#FF5733</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="comment">/* RGB (0-255) */</span><br>
+&nbsp;&nbsp;<span class="property">border-color</span>: <span class="string">rgb(255, 87, 51)</span>;<br>
+<br>
+&nbsp;&nbsp;<span class="comment">/* RGBA (+ opacity 0-1) */</span><br>
+&nbsp;&nbsp;<span class="property">box-shadow</span>: <span class="number">0</span> <span class="number">0</span> <span class="number">10px</span> rgba(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.5</span>);<br>
+<br>
+&nbsp;&nbsp;<span class="comment">/* HSL (Hue, Saturation, Lightness) */</span><br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">hsl(200, 100%, 50%)</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Warna</h4>
+                    <p><span class="highlight-key">Named Colors</span>: red, blue, green, dll (paling sederhana).</p>
+                    <p><span class="highlight-key">Hex (#RRGGBB)</span>: #FF5733 (heksadesimal, paling umum di web design).</p>
+                    <p><span class="highlight-key">RGB (0-255)</span>: rgb(255, 87, 51) (red, green, blue values).</p>
+                    <p><span class="highlight-key">RGBA</span>: sama dengan RGB tapi dengan alpha (opacity) 0-1 (0=transparan, 1=solid).</p>
+                    <p><span class="highlight-key">HSL</span>: Hue (0-360°), Saturation (0-100%), Lightness (0-100%), lebih intuitif!</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Gunakan HSL jika ingin membuat variasi warna dengan lightness yang berbeda!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Linear & Radial Gradients</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Linear Gradient */</span><br>
+<span class="keyword">.linear-gradient</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">linear-gradient</span>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="number">90deg</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">#FF6B6B</span> <span class="number">0%</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">#FFD93D</span> <span class="number">50%</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">#6BCB77</span> <span class="number">100%</span><br>
+&nbsp;&nbsp;);<br>
+}<br>
+<br>
+<span class="comment">/* Radial Gradient */</span><br>
+<span class="keyword">.radial-gradient</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">radial-gradient</span>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">circle</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">#667eea</span> <span class="number">0%</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">#764ba2</span> <span class="number">100%</span><br>
+&nbsp;&nbsp;);<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Gradients</h4>
+                    <p><span class="highlight-key">linear-gradient</span> gradien linier dengan arah (0deg=top, 90deg=right, 180deg=bottom).</p>
+                    <p><span class="highlight-key">Stops</span> adalah posisi warna dalam gradien (0%, 50%, 100%).</p>
+                    <p><span class="highlight-key">radial-gradient</span> gradien melingkar dari center ke tepi.</p>
+                    <p><span class="highlight-key">circle</span> membuat bentuk gradien lingkaran (bisa juga: ellipse).</p>
+                    <div class="example-box">
+                        <strong>🎨 Arah Linear Gradient:</strong><br>
+                        0deg=top → 90deg=right → 180deg=bottom → 270deg=left
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Gunakan 3+ warna untuk gradien yang lebih menarik!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 6: CSS Grid -->
+        <section id="grid">
+            <h2>📊 CSS Grid Layout</h2>
+            
+            <h3>1. Grid Basics</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.grid-container</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">grid</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="number">1fr</span> <span class="number">1fr</span> <span class="number">1fr</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* 3 kolom sama besar */</span><br>
+&nbsp;&nbsp;<span class="property">grid-template-rows</span>: <span class="string">auto</span> <span class="number">200px</span> <span class="string">auto</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* 3 baris, tengah fixed 200px */</span><br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Jarak antar grid items */</span><br>
+}<br>
+<br>
+<span class="keyword">.grid-item</span> {<br>
+&nbsp;&nbsp;<span class="property">grid-column</span>: <span class="string">span 2</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Span 2 kolom */</span><br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">#667eea</span>;<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">20px</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Grid Basics</h4>
+                    <p><span class="highlight-key">display: grid</span> mengaktifkan CSS Grid layout.</p>
+                    <p><span class="highlight-key">grid-template-columns</span> mendefinisikan jumlah dan lebar kolom.</p>
+                    <p><span class="highlight-key">1fr</span> = 1 unit dari ruang yang tersedia (fr = fraction).</p>
+                    <p><span class="highlight-key">grid-template-rows</span> mendefinisikan tinggi baris.</p>
+                    <p><span class="highlight-key">gap</span> memberi jarak antar grid items (column-gap, row-gap untuk individual).</p>
+                    <p><span class="highlight-key">grid-column: span 2</span> membuat item meluas 2 kolom.</p>
+                    <div class="example-box">
+                        <strong>🎯 Contoh:</strong> <br>
+                        grid-template-columns: 200px 1fr 100px = kolom fixed-flexible-fixed
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Auto-fit & Repeat</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Repeat untuk banyak kolom */</span><br>
+<span class="keyword">.grid-repeat</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">grid</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="string">repeat</span>(<span class="number">4</span>, <span class="number">1fr</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* 4 kolom sama besar */</span><br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="number">15px</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Auto-fit responsive */</span><br>
+<span class="keyword">.grid-responsive</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">grid</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="string">repeat</span>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">auto-fit</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">minmax</span>(<span class="number">250px</span>, <span class="number">1fr</span>)<br>
+&nbsp;&nbsp;);<br>
+&nbsp;&nbsp;<span class="comment">/* Kolom min 250px, max flex */</span><br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="number">20px</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Auto-fit</h4>
+                    <p><span class="highlight-key">repeat(4, 1fr)</span> membuat 4 kolom sama besar, lebih ringkas.</p>
+                    <p><span class="highlight-key">auto-fit</span> otomatis menambah/kurangi kolom berdasarkan ukuran layar.</p>
+                    <p><span class="highlight-key">minmax(250px, 1fr)</span> kolom minimal 250px, maksimal flexible 1fr.</p>
+                    <p>Kombinasi auto-fit + minmax = responsive grid tanpa media query!</p>
+                    <div class="example-box">
+                        <strong>⭐ Magic Line:</strong> <br>
+                        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Ini lebih baik dari Flexbox untuk layout 2D yang kompleks!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 7: Pseudo Classes & Elements -->
+        <section id="pseudo">
+            <h2>✨ Pseudo Classes & Elements</h2>
+            
+            <h3>1. Pseudo Classes</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Link pseudo-classes */</span><br>
+<span class="keyword">a:link</span> { <span class="property">color</span>: <span class="string">blue</span>; }<br>
+<span class="keyword">a:visited</span> { <span class="property">color</span>: <span class="string">purple</span>; }<br>
+<span class="keyword">a:hover</span> { <span class="property">color</span>: <span class="string">red</span>; }<br>
+<span class="keyword">a:active</span> { <span class="property">color</span>: <span class="string">orange</span>; }<br>
+<br>
+<span class="comment">/* Other pseudo-classes */</span><br>
+<span class="keyword">button:focus</span> { <span class="property">outline</span>: <span class="number">2px</span> <span class="string">solid</span> <span class="string">blue</span>; }<br>
+<span class="keyword">input:disabled</span> { <span class="property">opacity</span>: <span class="number">0.5</span>; }<br>
+<span class="keyword">li:first-child</span> { <span class="property">font-weight</span>: <span class="string">bold</span>; }<br>
+<span class="keyword">li:last-child</span> { <span class="property">border-bottom</span>: <span class="string">none</span>; }<br>
+<span class="keyword">li:nth-child(2n)</span> { <span class="property">background</span>: <span class="string">#f0f0f0</span>; }<br>
+<span class="comment">/* Setiap baris genap */</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Pseudo Classes</h4>
+                    <p><span class="highlight-key">:link</span> styling link yang belum dikunjungi.</p>
+                    <p><span class="highlight-key">:visited</span> styling link yang sudah dikunjungi.</p>
+                    <p><span class="highlight-key">:hover</span> styling ketika mouse di atas elemen.</p>
+                    <p><span class="highlight-key">:active</span> styling saat link diklik.</p>
+                    <p><span class="highlight-key">:focus</span> styling saat elemen mendapat fokus (keyboard/click).</p>
+                    <p><span class="highlight-key">:disabled</span> styling elemen yang disabled.</p>
+                    <p><span class="highlight-key">:first-child, :last-child</span> menargetkan elemen pertama/terakhir.</p>
+                    <p><span class="highlight-key">:nth-child(2n)</span> menargetkan setiap elemen genap (2, 4, 6...).</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Selalu styling :focus untuk aksesibilitas keyboard!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Pseudo Elements (::before, ::after)</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">h1::before</span> {<br>
+&nbsp;&nbsp;<span class="property">content</span>: <span class="string">"★ "</span>;<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">gold</span>;<br>
+&nbsp;&nbsp;<span class="property">margin-right</span>: <span class="number">10px</span>;<br>
+}<br>
+<br>
+<span class="keyword">p::after</span> {<br>
+&nbsp;&nbsp;<span class="property">content</span>: <span class="string">" ↪"</span>;<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">gray</span>;<br>
+&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">0.8rem</span>;<br>
+}<br>
+<br>
+<span class="keyword">.quote::before</span> {<br>
+&nbsp;&nbsp;<span class="property">content</span>: <span class="string">"\201C"</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Unicode character */</span><br>
+&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">2rem</span>;<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">lightgray</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Pseudo Elements</h4>
+                    <p><span class="highlight-key">::before</span> membuat elemen virtual SEBELUM konten element.</p>
+                    <p><span class="highlight-key">::after</span> membuat elemen virtual SESUDAH konten elemen.</p>
+                    <p><span class="highlight-key">content</span> wajib ada, berisi teks/gambar yang ditampilkan.</p>
+                    <p>Pseudo elements tidak ada di HTML, hanya di CSS (tidak bisa dipilih user).</p>
+                    <div class="example-box">
+                        <strong>🎯 Use Cases:</strong> decorative icons, quotation marks, clearfix hack
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Jangan gunakan untuk konten penting, gunakan untuk dekorasi saja!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 8: Form Styling -->
+        <section id="forms">
+            <h2>📝 Form Styling & Input</h2>
+            
+            <h3>1. Input & Button Styling</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">input</span>, <span class="keyword">textarea</span>, <span class="keyword">select</span> {<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">12px</span>;<br>
+&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">1rem</span>;<br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="number">2px</span> <span class="string">solid</span> <span class="string">#ddd</span>;<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="number">5px</span>;<br>
+&nbsp;&nbsp;<span class="property">font-family</span>: <span class="string">inherit</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="string">all</span> <span class="number">0.3s</span>;<br>
+}<br>
+<br>
+<span class="keyword">input:focus</span> {<br>
+&nbsp;&nbsp;<span class="property">outline</span>: <span class="string">none</span>;<br>
+&nbsp;&nbsp;<span class="property">border-color</span>: <span class="string">#667eea</span>;<br>
+&nbsp;&nbsp;<span class="property">box-shadow</span>: <span class="number">0</span> <span class="number">0</span> <span class="number">5px</span> rgba(<span class="number">102</span>,<span class="number">126</span>,<span class="number">234</span>,<span class="number">0.5</span>);<br>
+}<br>
+<br>
+<span class="keyword">button</span> {<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">10px</span> <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">#667eea</span>;<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">white</span>;<br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="string">none</span>;<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="number">5px</span>;<br>
+&nbsp;&nbsp;<span class="property">cursor</span>: <span class="string">pointer</span>;<br>
+&nbsp;&nbsp;<span class="property">font-weight</span>: <span class="string">600</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="string">all</span> <span class="number">0.3s</span>;<br>
+}<br>
+<br>
+<span class="keyword">button:hover</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">#764ba2</span>;<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">translateY</span>(<span class="string">-2px</span>);<br>
+&nbsp;&nbsp;<span class="property">box-shadow</span>: <span class="number">0</span> <span class="number">5px</span> <span class="number">15px</span> rgba(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.3</span>);<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Form Styling</h4>
+                    <p><span class="highlight-key">padding</span> memberi ruang di dalam input agar lebih nyaman.</p>
+                    <p><span class="highlight-key">border</span> garis input, gunakan warna cerah untuk fokus.</p>
+                    <p><span class="highlight-key">border-radius</span> membuat sudut input melengkung.</p>
+                    <p><span class="highlight-key">input:focus</span> styling saat user mengetik (border terang + shadow).</p>
+                    <p><span class="highlight-key">cursor: pointer</span> mengubah kursor menjadi tangan saat hover button.</p>
+                    <p><span class="highlight-key">font-family: inherit</span> membuat form inherit font dari parent.</p>
+                    <div class="example-box">
+                        <strong>✅ Best Practice:</strong> Hapus outline default browser, buat custom focus style!
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Tambahkan box-shadow di :focus untuk feedback visual yang jelas!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. HTML Form Structure</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="tag">&lt;form&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"form-group"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="string">"email"</span><span class="tag">&gt;</span>Email<span class="tag">&lt;/label&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"email"</span> <span class="attr">id</span>=<span class="string">"email"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">name</span>=<span class="string">"email"</span> <span class="attr">required</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/div&gt;</span><br>
+<br>
+&nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"form-group"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="string">"message"</span><span class="tag">&gt;</span>Pesan<span class="tag">&lt;/label&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;textarea</span> <span class="attr">id</span>=<span class="string">"message"</span> <span class="attr">name</span>=<span class="string">"message"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">rows</span>=<span class="string">"5"</span><span class="tag">&gt;&lt;/textarea&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/div&gt;</span><br>
+<br>
+&nbsp;&nbsp;<span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="string">"submit"</span><span class="tag">&gt;</span>Kirim<span class="tag">&lt;/button&gt;</span><br>
+<span class="tag">&lt;/form&gt;</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Form HTML</h4>
+                    <p><span class="highlight-key">&lt;form&gt;</span> container untuk semua input form.</p>
+                    <p><span class="highlight-key">&lt;label&gt;</span> tag judul input, gunakan <span class="highlight-key">for</span> untuk menghubung ke input.</p>
+                    <p><span class="highlight-key">for="email"</span> harus sama dengan <span class="highlight-key">id</span> input untuk aksesibilitas.</p>
+                    <p><span class="highlight-key">&lt;input type="email"&gt;</span> input khusus email dengan validasi browser.</p>
+                    <p><span class="highlight-key">required</span> atribut untuk membuat input wajib diisi.</p>
+                    <p><span class="highlight-key">&lt;textarea&gt;</span> untuk text multi-baris.</p>
+                    <p><span class="highlight-key">type="submit"</span> tombol untuk mengirim form.</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Selalu gunakan label dengan for attribute untuk aksesibilitas screen reader!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 9: Responsive Design -->
+        <section id="responsive">
+            <h2>📱 Responsive Design & Media Query</h2>
+            
+            <h3>1. Media Query untuk Mobile</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Desktop (default) */</span><br>
+<span class="keyword">.container</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">grid</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="number">1fr</span> <span class="number">1fr</span>;<br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="number">20px</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Tablet (max 1024px) */</span><br>
+<span class="keyword">@media</span> (<span class="attr">max-width</span>: <span class="number">1024px</span>) {<br>
+&nbsp;&nbsp;<span class="keyword">.container</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="number">1fr</span>;<br>
+&nbsp;&nbsp;}<br>
+}<br>
+<br>
+<span class="comment">/* Mobile (max 768px) */</span><br>
+<span class="keyword">@media</span> (<span class="attr">max-width</span>: <span class="number">768px</span>) {<br>
+&nbsp;&nbsp;<span class="keyword">.container</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">gap</span>: <span class="number">10px</span>;<br>
+&nbsp;&nbsp;}<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Media Query</h4>
+                    <p><span class="highlight-key">@media</span> digunakan untuk membuat CSS yang berbeda berdasarkan ukuran layar.</p>
+                    <p><span class="highlight-key">max-width</span> berarti CSS ini berlaku untuk layar KURANG DARI ukuran tersebut.</p>
+                    <p>Strategi <span class="highlight-key">Mobile-First:</span> buat CSS untuk mobile dulu, baru desktop.</p>
+                    <ul>
+                        <li><strong>Mobile:</strong> max-width: 480px</li>
+                        <li><strong>Tablet:</strong> max-width: 768px - 1024px</li>
+                        <li><strong>Desktop:</strong> &gt; 1024px</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Selalu gunakan <span class="highlight-key">meta viewport</span> untuk media query berfungsi di mobile!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Unit Responsif</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">body</span> {<br>
+&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">16px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* 1rem = 16px (default) */</span><br>
+}<br>
+<br>
+<span class="keyword">h1</span> {<br>
+&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">2.5rem</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* 2.5 * 16 = 40px */</span><br>
+}<br>
+<br>
+<span class="keyword">.container</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">100%</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Responsive - mengikuti parent */</span><br>
+&nbsp;&nbsp;<span class="property">max-width</span>: <span class="number">1200px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Tapi max 1200px */</span><br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">1rem</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Unit CSS</h4>
+                    <p><span class="highlight-key">px (Pixel):</span> unit tetap, tidak berubah dengan ukuran layar.</p>
+                    <p><span class="highlight-key">rem (Relative em):</span> relatif terhadap font-size root (&lt;html&gt;), ideal untuk responsive.</p>
+                    <p><span class="highlight-key">em (Relative em):</span> relatif terhadap font-size elemen parent.</p>
+                    <p><span class="highlight-key">% (Persen):</span> relatif terhadap ukuran elemen parent.</p>
+                    <p><span class="highlight-key">100% width:</span> membuat elemen menyesuaikan lebar parent, sempurna untuk responsive!</p>
+                    <div class="example-box">
+                        <strong>📏 Rekomendasi:</strong> Gunakan rem untuk font, % untuk width, px untuk border/shadow
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 10: CSS Positioning -->
+        <section id="positioning">
+            <h2>📍 CSS Positioning</h2>
+            
+            <h3>1. Position Property</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Static (default) */</span><br>
+<span class="keyword">.static-box</span> {<br>
+&nbsp;&nbsp;<span class="property">position</span>: <span class="string">static</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Ikuti alur normal dokumen */</span><br>
+}<br>
+<br>
+<span class="comment">/* Relative (relatif ke posisi normal) */</span><br>
+<span class="keyword">.relative-box</span> {<br>
+&nbsp;&nbsp;<span class="property">position</span>: <span class="string">relative</span>;<br>
+&nbsp;&nbsp;<span class="property">top</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="property">left</span>: <span class="number">10px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Bergeser 20px dari atas, 10px dari kiri */</span><br>
+}<br>
+<br>
+<span class="comment">/* Absolute (relatif ke parent) */</span><br>
+<span class="keyword">.absolute-box</span> {<br>
+&nbsp;&nbsp;<span class="property">position</span>: <span class="string">absolute</span>;<br>
+&nbsp;&nbsp;<span class="property">top</span>: <span class="number">0</span>;<br>
+&nbsp;&nbsp;<span class="property">right</span>: <span class="number">0</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Menempel di sudut kanan atas */</span><br>
+}<br>
+<br>
+<span class="comment">/* Fixed (relatif ke viewport) */</span><br>
+<span class="keyword">.fixed-box</span> {<br>
+&nbsp;&nbsp;<span class="property">position</span>: <span class="string">fixed</span>;<br>
+&nbsp;&nbsp;<span class="property">bottom</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="property">right</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Tetap di sudut kanan bawah saat scroll */</span><br>
+&nbsp;&nbsp;<span class="property">z-index</span>: <span class="number">999</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Positioning</h4>
+                    <p><span class="highlight-key">static</span> positioning default, tidak bisa digeser dengan top/left/right/bottom.</p>
+                    <p><span class="highlight-key">relative</span> positioning relatif ke posisi normal elemen (masih meninggalkan ruang).</p>
+                    <p><span class="highlight-key">absolute</span> positioning relatif ke parent yang position-nya bukan static.</p>
+                    <p><span class="highlight-key">fixed</span> positioning relatif ke viewport (jendela browser), tidak ikut scroll.</p>
+                    <p><span class="highlight-key">z-index</span> mengatur urutan lapisan elemen (angka lebih tinggi di atas).</p>
+                    <div class="example-box">
+                        <strong>💡 Use Cases:</strong><br>
+                        - relative: fine-tune posisi elemen<br>
+                        - absolute: overlay, tooltip, modal<br>
+                        - fixed: sticky navbar, chat button
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Stacking Context (z-index)</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.modal-background</span> {<br>
+&nbsp;&nbsp;<span class="property">position</span>: <span class="string">fixed</span>;<br>
+&nbsp;&nbsp;<span class="property">top</span>: <span class="number">0</span>;<br>
+&nbsp;&nbsp;<span class="property">left</span>: <span class="number">0</span>;<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">100%</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="number">100%</span>;<br>
+&nbsp;&nbsp;<span class="property">background</span>: rgba(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.5</span>);<br>
+&nbsp;&nbsp;<span class="property">z-index</span>: <span class="number">100</span>;<br>
+}<br>
+<br>
+<span class="keyword">.modal-content</span> {<br>
+&nbsp;&nbsp;<span class="property">position</span>: <span class="string">fixed</span>;<br>
+&nbsp;&nbsp;<span class="property">top</span>: <span class="number">50%</span>;<br>
+&nbsp;&nbsp;<span class="property">left</span>: <span class="number">50%</span>;<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">translate</span>(<span class="string">-50%</span>, <span class="string">-50%</span>);<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">white</span>;<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="number">8px</span>;<br>
+&nbsp;&nbsp;<span class="property">z-index</span>: <span class="number">101</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Lebih tinggi dari background */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan z-index</h4>
+                    <p><span class="highlight-key">z-index</span> hanya bekerja dengan position: absolute/fixed/relative/sticky.</p>
+                    <p>Angka lebih tinggi = lebih di atas, angka negatif boleh digunakan.</p>
+                    <p><span class="highlight-key">transform: translate(-50%, -50%)</span> untuk center elemen dengan perfect centering.</p>
+                    <p>Jangan gunakan z-index: 9999 secara random, buat skala sistematis (100, 200, 300).</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Untuk modal, gunakan z-index: 100+ untuk background, 101+ untuk content!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 11: Transform & Animation -->
+        <section id="transform-animation">
+            <h2>🎬 Transform & Animation</h2>
+            
+            <h3>1. CSS Transform</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.transform-box</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">translate</span>(<span class="number">50px</span>, <span class="number">100px</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Geser 50px kanan, 100px bawah */</span><br>
+}<br>
+<br>
+<span class="keyword">.scale-box</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">scale</span>(<span class="number">1.5</span>, <span class="number">0.8</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Perbesar 150% horizontal, 80% vertikal */</span><br>
+}<br>
+<br>
+<span class="keyword">.rotate-box</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">rotate</span>(<span class="number">45deg</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Putar 45 derajat */</span><br>
+}<br>
+<br>
+<span class="keyword">.skew-box</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">skewX</span>(<span class="number">10deg</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Miring horizontal */</span><br>
+}<br>
+<br>
+<span class="keyword">.combo-box</span> {<br>
+&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">translate</span>(<span class="number">10px</span>, <span class="number">10px</span>) <span class="string">scale</span>(<span class="number">1.1</span>) <span class="string">rotate</span>(<span class="number">5deg</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Kombinasi multiple transform */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Transform</h4>
+                    <p><span class="highlight-key">translate(x, y)</span> menggeser elemen tanpa mempengaruhi layout.</p>
+                    <p><span class="highlight-key">scale(x, y)</span> membesar/mengecil elemen (1 = normal, 2 = 200%).</p>
+                    <p><span class="highlight-key">rotate(angle)</span> memutar elemen (positif = clockwise).</p>
+                    <p><span class="highlight-key">skewX(), skewY()</span> membuat elemen miring.</p>
+                    <p><span class="highlight-key">transform-origin</span> mengubah titik pusat transformasi (default: center).</p>
+                    <div class="example-box">
+                        <strong>✨ Keuntungan Transform:</strong> Tidak mempengaruhi layout, lebih smooth, GPU accelerated!
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Gunakan transform daripada margin/width untuk animasi yang smooth!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. CSS Animations & Keyframes</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Definisikan animation */</span><br>
+<span class="keyword">@keyframes</span> <span class="string">slide-in</span> {<br>
+&nbsp;&nbsp;<span class="number">0%</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">opacity</span>: <span class="number">0</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">translateX</span>(<span class="string">-100px</span>);<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;<span class="number">50%</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">opacity</span>: <span class="number">0.5</span>;<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;<span class="number">100%</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">opacity</span>: <span class="number">1</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">transform</span>: <span class="string">translateX</span>(<span class="number">0</span>);<br>
+&nbsp;&nbsp;}<br>
+}<br>
+<br>
+<span class="comment">/* Gunakan animation */</span><br>
+<span class="keyword">.animated-element</span> {<br>
+&nbsp;&nbsp;<span class="property">animation</span>: <span class="string">slide-in</span> <span class="number">0.5s</span> <span class="string">ease-in-out</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* name duration easing */</span><br>
+&nbsp;&nbsp;<span class="property">animation-delay</span>: <span class="number">0.2s</span>;<br>
+&nbsp;&nbsp;<span class="property">animation-iteration-count</span>: <span class="number">infinite</span>;<br>
+&nbsp;&nbsp;<span class="property">animation-direction</span>: <span class="string">alternate</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Animation</h4>
+                    <p><span class="highlight-key">@keyframes</span> mendefinisikan tahap-tahap animasi (0%, 50%, 100%).</p>
+                    <p><span class="highlight-key">animation</span> shorthand untuk: name, duration, timing-function.</p>
+                    <p><span class="highlight-key">animation-delay</span> menunda mulai animasi (dalam detik/ms).</p>
+                    <p><span class="highlight-key">animation-iteration-count</span> berapa kali animasi diulang (infinite = terus-menerus).</p>
+                    <p><span class="highlight-key">animation-direction</span>: normal, reverse, alternate (bolak-balik).</p>
+                    <div class="example-box">
+                        <strong>🎯 Timing Functions:</strong> linear, ease, ease-in, ease-out, ease-in-out, cubic-bezier()
+                    </div>
+                </div>
+            </div>
+
+            <h3>3. Transitions vs Animations</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Transition: perubahan antar 2 state */</span><br>
+<span class="keyword">button</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">blue</span>;<br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="string">background</span> <span class="number">0.3s</span> <span class="string">ease</span>;<br>
+}<br>
+<br>
+<span class="keyword">button:hover</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">red</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Berubah smooth selama 0.3s */</span><br>
+}<br>
+<br>
+<span class="comment">/* Animation: sequence banyak state */</span><br>
+<span class="keyword">@keyframes</span> <span class="string">pulse</span> {<br>
+&nbsp;&nbsp;<span class="number">0%</span>, <span class="number">100%</span> { <span class="property">opacity</span>: <span class="number">1</span>; }<br>
+&nbsp;&nbsp;<span class="number">50%</span> { <span class="property">opacity</span>: <span class="number">0.5</span>; }<br>
+}<br>
+<br>
+<span class="keyword">div</span> {<br>
+&nbsp;&nbsp;<span class="property">animation</span>: <span class="string">pulse</span> <span class="number">2s</span> <span class="string">infinite</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Perbedaan Transition vs Animation</h4>
+                    <p><span class="highlight-key">Transition:</span> perubahan smooth antar 2 state (biasanya triggered oleh event).</p>
+                    <p><span class="highlight-key">Animation:</span> sequence kompleks dengan multiple keyframes, bisa auto-play.</p>
+                    <p><span class="highlight-key">Transition</span> cocok untuk: hover effect, focus state, color change.</p>
+                    <p><span class="highlight-key">Animation</span> cocok untuk: loading spinner, welcome effect, continuous motion.</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Gunakan transition untuk interaksi user, animation untuk effect dekoratif!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 12: Display Property -->
+        <section id="display">
+            <h2>📦 Display Property</h2>
+            
+            <h3>1. Block vs Inline vs Inline-Block</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Block: ambil lebar penuh */</span><br>
+<span class="keyword">div</span>, <span class="keyword">p</span>, <span class="keyword">h1</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">block</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Start di baris baru, ambil 100% width */</span><br>
+}<br>
+<br>
+<span class="comment">/* Inline: hanya ambil ruang sesuai konten */</span><br>
+<span class="keyword">span</span>, <span class="keyword">a</span>, <span class="keyword">strong</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">inline</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Tidak bisa set width/height/margin-top/bottom */</span><br>
+}<br>
+<br>
+<span class="comment">/* Inline-Block: hybrid block + inline */</span><br>
+<span class="keyword">img</span>, <span class="keyword">button</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">inline-block</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Inline layout tapi bisa set width/height */</span><br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">100px</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="number">100px</span>;<br>
+&nbsp;&nbsp;<span class="property">margin</span>: <span class="number">10px</span>;<br>
+}<br>
+<br>
+<span class="comment">/* None: hide element */</span><br>
+<span class="keyword">.hidden</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">none</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Tidak ditampilkan, tidak mengambil ruang */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Display</h4>
+                    <p><span class="highlight-key">block</span> elemen ambil lebar penuh, start di baris baru.</p>
+                    <p><span class="highlight-key">inline</span> elemen hanya ambil ruang sesuai konten, tidak bisa set width/height.</p>
+                    <p><span class="highlight-key">inline-block</span> hybrid: layout inline tapi bisa set width/height.</p>
+                    <p><span class="highlight-key">none</span> sembunyikan elemen, tidak mengambil ruang (berbeda dengan visibility: hidden).</p>
+                    <div class="example-box">
+                        <strong>🎯 Display: none vs visibility: hidden</strong><br>
+                        - display: none = tidak ditampilkan, ruang hilang<br>
+                        - visibility: hidden = tidak ditampilkan, tapi masih mengambil ruang
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Display Flex & Grid (Quick Recap)</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Flexbox: layout 1 dimensi */</span><br>
+<span class="keyword">.flex-container</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">flex</span>;<br>
+&nbsp;&nbsp;<span class="property">justify-content</span>: <span class="string">space-between</span>;<br>
+&nbsp;&nbsp;<span class="property">align-items</span>: <span class="string">center</span>;<br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Cocok untuk: navbar, horizontal menu */</span><br>
+}<br>
+<br>
+<span class="comment">/* Grid: layout 2 dimensi */</span><br>
+<span class="keyword">.grid-container</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">grid</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="string">repeat</span>(<span class="number">3</span>, <span class="number">1fr</span>);<br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Cocok untuk: card grid, dashboard */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Kapan Gunakan Flex vs Grid?</h4>
+                    <p><span class="highlight-key">Flexbox</span> untuk layout 1 dimensi (row atau column tunggal).</p>
+                    <p><span class="highlight-key">Grid</span> untuk layout 2 dimensi (baris + kolom kompleks).</p>
+                    <ul>
+                        <li><strong>Flexbox:</strong> navbar, menu, button groups, form labels</li>
+                        <li><strong>Grid:</strong> page layout, card gallery, dashboard, complex grid</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Bisa kombinasikan! Grid untuk outer layout, Flexbox untuk inner content!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 13: Overflow & Visibility -->
+        <section id="overflow">
+            <h2>👁️ Overflow & Visibility</h2>
+            
+            <h3>1. Overflow Property</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.box</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">200px</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="number">200px</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Visible: default, konten keluar */</span><br>
+<span class="keyword">.overflow-visible</span> {<br>
+&nbsp;&nbsp;<span class="property">overflow</span>: <span class="string">visible</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Hidden: potong konten */</span><br>
+<span class="keyword">.overflow-hidden</span> {<br>
+&nbsp;&nbsp;<span class="property">overflow</span>: <span class="string">hidden</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Konten melebihi batas terpotong */</span><br>
+}<br>
+<br>
+<span class="comment">/* Scroll: tambahin scrollbar */</span><br>
+<span class="keyword">.overflow-scroll</span> {<br>
+&nbsp;&nbsp;<span class="property">overflow</span>: <span class="string">scroll</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Scrollbar selalu ada, bahkan jika tidak perlu */</span><br>
+}<br>
+<br>
+<span class="comment">/* Auto: scrollbar hanya jika perlu */</span><br>
+<span class="keyword">.overflow-auto</span> {<br>
+&nbsp;&nbsp;<span class="property">overflow</span>: <span class="string">auto</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Best practice untuk contentBox */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Overflow</h4>
+                    <p><span class="highlight-key">visible</span> default, konten boleh keluar dari box.</p>
+                    <p><span class="highlight-key">hidden</span> potong konten yang keluar, cocok untuk card images.</p>
+                    <p><span class="highlight-key">scroll</span> tampilkan scrollbar, bahkan jika tidak perlu (tidak recommended).</p>
+                    <p><span class="highlight-key">auto</span> tampilkan scrollbar hanya jika konten melebihi ukuran (best practice).</p>
+                    <p><span class="highlight-key">overflow-x, overflow-y</span> untuk mengontrol horizontal/vertical saja.</p>
+                    <div class="example-box">
+                        <strong>💡 Bonus:</strong> overflow: hidden juga bisa fix "margin collapse" dan create new stacking context!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Visibility & Opacity</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Visibility: visible/hidden */</span><br>
+<span class="keyword">.element1</span> {<br>
+&nbsp;&nbsp;<span class="property">visibility</span>: <span class="string">visible</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Tampil, ambil ruang */</span><br>
+}<br>
+<br>
+<span class="keyword">.element2</span> {<br>
+&nbsp;&nbsp;<span class="property">visibility</span>: <span class="string">hidden</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Tidak tampil, tapi masih ambil ruang */</span><br>
+}<br>
+<br>
+<span class="comment">/* Opacity: 0 = transparan, 1 = solid */</span><br>
+<span class="keyword">.element3</span> {<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="number">0.5</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Semi-transparent, masih interaktif */</span><br>
+&nbsp;&nbsp;<span class="property">transition</span>: <span class="string">opacity</span> <span class="number">0.3s</span>;<br>
+}<br>
+<br>
+<span class="keyword">.element3:hover</span> {<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="number">1</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Perbedaan visibility vs opacity vs display</h4>
+                    <p><span class="highlight-key">display: none</span> = tidak tampil, tidak ambil ruang (paling total).</p>
+                    <p><span class="highlight-key">visibility: hidden</span> = tidak tampil, AMBIL RUANG (invisible tapi masih ada).</p>
+                    <p><span class="highlight-key">opacity: 0</span> = transparan penuh, AMBIL RUANG, masih interaktif (bisa diklik)!</p>
+                    <div class="example-box">
+                        <strong>🎯 Kapan Gunakan?</strong><br>
+                        - display:none = hapus elemen seutuhnya<br>
+                        - visibility:hidden = sembunyikan tapi simpan ruangnya<br>
+                        - opacity:0 = transparan tapi tetap interaktif
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 14: Borders, Shadows & Outlines -->
+        <section id="borders-shadows">
+            <h2>✏️ Borders, Shadows & Outlines</h2>
+            
+            <h3>1. Border Properties</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Border dasar */</span><br>
+<span class="keyword">.border-basic</span> {<br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="number">2px</span> <span class="string">solid</span> <span class="string">black</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* width style color */</span><br>
+}<br>
+<br>
+<span class="comment">/* Border individual */</span><br>
+<span class="keyword">.border-individual</span> {<br>
+&nbsp;&nbsp;<span class="property">border-top</span>: <span class="number">2px</span> <span class="string">solid</span> <span class="string">red</span>;<br>
+&nbsp;&nbsp;<span class="property">border-right</span>: <span class="number">3px</span> <span class="string">dashed</span> <span class="string">blue</span>;<br>
+&nbsp;&nbsp;<span class="property">border-bottom</span>: <span class="number">4px</span> <span class="string">dotted</span> <span class="string">green</span>;<br>
+&nbsp;&nbsp;<span class="property">border-left</span>: <span class="number">5px</span> <span class="string">double</span> <span class="string">orange</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Border radius: rounded corner */</span><br>
+<span class="keyword">.border-radius</span> {<br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="number">1px</span> <span class="string">solid</span> <span class="string">gray</span>;<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="number">10px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Semua sudut 10px */</span><br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="number">50%</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Lingkaran sempurna */</span><br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="number">10px</span> <span class="number">20px</span> <span class="number">30px</span> <span class="number">40px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Top-left, top-right, bottom-right, bottom-left */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Borders</h4>
+                    <p><span class="highlight-key">border</span> shorthand: width + style + color.</p>
+                    <p><span class="highlight-key">Border styles:</span> solid, dashed, dotted, double, groove, ridge, inset, outset.</p>
+                    <p><span class="highlight-key">border-radius</span> membuat sudut melengkung (dalam px atau %).</p>
+                    <p><span class="highlight-key">border-radius: 50%</span> membuat lingkaran (jika width = height).</p>
+                    <div class="example-box">
+                        <strong>🎨 Border Styles:</strong><br>
+                        solid | dashed | dotted | double | groove | ridge | inset | outset
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Box Shadow & Outline</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Box Shadow: offset-x offset-y blur spread color */</span><br>
+<span class="keyword">.shadow-simple</span> {<br>
+&nbsp;&nbsp;<span class="property">box-shadow</span>: <span class="number">5px</span> <span class="number">5px</span> <span class="number">10px</span> <span class="string">gray</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Inset shadow: shadow di dalam elemen */</span><br>
+<span class="keyword">.shadow-inset</span> {<br>
+&nbsp;&nbsp;<span class="property">box-shadow</span>: <span class="string">inset</span> <span class="number">0</span> <span class="number">0</span> <span class="number">10px</span> rgba(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.5</span>);<br>
+}<br>
+<br>
+<span class="comment">/* Multiple shadows */</span><br>
+<span class="keyword">.shadow-multiple</span> {<br>
+&nbsp;&nbsp;<span class="property">box-shadow</span>: <span class="number">0</span> <span class="number">1px</span> <span class="number">3px</span> rgba(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.12</span>),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="number">0</span> <span class="number">1px</span> <span class="number">2px</span> rgba(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,<span class="number">0.24</span>);<br>
+}<br>
+<br>
+<span class="comment">/* Outline: border di luar box */</span><br>
+<span class="keyword">input:focus</span> {<br>
+&nbsp;&nbsp;<span class="property">outline</span>: <span class="number">2px</span> <span class="string">solid</span> <span class="string">blue</span>;<br>
+&nbsp;&nbsp;<span class="property">outline-offset</span>: <span class="number">2px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Jarak outline dari border */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Shadows & Outline</h4>
+                    <p><span class="highlight-key">box-shadow</span> memberi bayangan pada elemen (format: x, y, blur, spread, color).</p>
+                    <p><span class="highlight-key">inset</span> membuat shadow di dalam elemen, cocok untuk depth effect.</p>
+                    <p><span class="highlight-key">spread</span> nilai keempat mengontrol ukuran shadow (positif = expand).</p>
+                    <p><span class="highlight-key">outline</span> garis di luar border, tidak mempengaruhi layout (berbeda dari border).</p>
+                    <p><span class="highlight-key">outline-offset</span> jarak antara outline dan elemen.</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Gunakan box-shadow untuk depth, outline untuk focus indicator!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 15: CSS Variables & More -->
+        <section id="css-variables">
+            <h2>🎛️ CSS Variables & Advanced</h2>
+            
+            <h3>1. CSS Custom Properties (Variables)</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Define variables di root */</span><br>
+<span class="keyword">:root</span> {<br>
+&nbsp;&nbsp;<span class="property">--primary-color</span>: <span class="string">#667eea</span>;<br>
+&nbsp;&nbsp;<span class="property">--secondary-color</span>: <span class="string">#764ba2</span>;<br>
+&nbsp;&nbsp;<span class="property">--spacing</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="property">--border-radius</span>: <span class="number">8px</span>;<br>
+&nbsp;&nbsp;<span class="property">--font-size-base</span>: <span class="number">16px</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Gunakan variables dengan var() */</span><br>
+<span class="keyword">button</span> {<br>
+&nbsp;&nbsp;<span class="property">background-color</span>: <span class="string">var</span>(<span class="string">--primary-color</span>);<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="string">var</span>(<span class="string">--spacing</span>);<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="string">var</span>(<span class="string">--border-radius</span>);<br>
+}<br>
+<br>
+<span class="keyword">button:hover</span> {<br>
+&nbsp;&nbsp;<span class="property">background-color</span>: <span class="string">var</span>(<span class="string">--secondary-color</span>);<br>
+}<br>
+<br>
+<span class="comment">/* Fallback value */</span><br>
+<span class="keyword">p</span> {<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">var</span>(<span class="string">--text-color</span>, <span class="string">black</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Jika --text-color undefined, gunakan black */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan CSS Variables</h4>
+                    <p><span class="highlight-key">--variable-name</span> cara mendefinisikan CSS variable (dimulai dengan --).</p>
+                    <p><span class="highlight-key">:root</span> scope global, variable bisa diakses di seluruh halaman.</p>
+                    <p><span class="highlight-key">var(--nama)</span> cara menggunakan variable dalam CSS.</p>
+                    <p>Variables dapat di-override di selector spesifik (scope local).</p>
+                    <p>Fallback value: <span class="highlight-key">var(--nama, default)</span> jika variable tidak ada.</p>
+                    <div class="example-box">
+                        <strong>🎯 Keuntungan CSS Variables:</strong><br>
+                        - Mudah ganti tema (light/dark mode)<br>
+                        - Reduce code repetition<br>
+                        - Maintainability lebih baik
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Gunakan CSS variables untuk color palette, spacing, fonts di project besar!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Text Clipping & Line Clamping</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Ellipsis: potong 1 baris */</span><br>
+<span class="keyword">.text-ellipsis</span> {<br>
+&nbsp;&nbsp;<span class="property">white-space</span>: <span class="string">nowrap</span>;<br>
+&nbsp;&nbsp;<span class="property">overflow</span>: <span class="string">hidden</span>;<br>
+&nbsp;&nbsp;<span class="property">text-overflow</span>: <span class="string">ellipsis</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Teks panjang jadi: Lorem... */</span><br>
+}<br>
+<br>
+<span class="comment">/* Line clamp: limit banyak baris */</span><br>
+<span class="keyword">.text-clamp-3</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">-webkit-box</span>;<br>
+&nbsp;&nbsp;<span class="property">-webkit-line-clamp</span>: <span class="number">3</span>;<br>
+&nbsp;&nbsp;<span class="property">-webkit-box-orient</span>: <span class="string">vertical</span>;<br>
+&nbsp;&nbsp;<span class="property">overflow</span>: <span class="string">hidden</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Max 3 baris, baris 4+ dipotong */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Text Clipping</h4>
+                    <p><span class="highlight-key">text-overflow: ellipsis</span> membuat teks panjang jadi "Lorem..."</p>
+                    <p><span class="highlight-key">white-space: nowrap</span> mencegah text wrap ke baris baru.</p>
+                    <p><span class="highlight-key">-webkit-line-clamp</span> membatasi jumlah baris (WebKit browser).</p>
+                    <p><span class="highlight-key">-webkit-box-orient: vertical</span> diperlukan untuk line-clamp bekerja.</p>
+                    <div class="example-box">
+                        <strong>💡 Use Cases:</strong> Preview card, article teaser, product description
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 16: Advanced Selectors -->
+        <section id="advanced-selectors">
+            <h2>🎯 Advanced CSS Selectors</h2>
+            
+            <h3>1. Combinator Selectors</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Descendant selector: semua p di dalam div */</span><br>
+<span class="keyword">div p</span> {<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">blue</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* p di semua level dalam div */</span><br>
+}<br>
+<br>
+<span class="comment">/* Child selector: hanya direct child */</span><br>
+<span class="keyword">ul > li</span> {<br>
+&nbsp;&nbsp;<span class="property">margin-left</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Hanya li langsung di dalam ul */</span><br>
+}<br>
+<br>
+<span class="comment">/* Adjacent sibling: elemen setelah */</span><br>
+<span class="keyword">h1 + p</span> {<br>
+&nbsp;&nbsp;<span class="property">font-weight</span>: <span class="string">bold</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* p yang langsung setelah h1 */</span><br>
+}<br>
+<br>
+<span class="comment">/* General sibling: semua sibling setelah */</span><br>
+<span class="keyword">h1 ~ p</span> {<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">gray</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Semua p yang sama level dengan h1 */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Combinators</h4>
+                    <p><span class="highlight-key">Space (Descendant)</span>: elemen di level manapun dalam parent.</p>
+                    <p><span class="highlight-key">></span> (Child): hanya direct child, bukan nested lebih dalam.</p>
+                    <p><span class="highlight-key">+</span> (Adjacent Sibling): elemen langsung setelah target.</p>
+                    <p><span class="highlight-key">~</span> (General Sibling): semua elemen sejenis di level yang sama.</p>
+                    <div class="example-box">
+                        <strong>🎯 Contoh HTML:</strong><br>
+                        &lt;div&gt;&lt;p&gt; ← div p (match)<br>
+                        &nbsp;&nbsp;&lt;span&gt;&lt;p&gt; ← div p (match, nested)<br>
+                        &lt;/div&gt;
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Attribute & Pseudo-class Selectors</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Attribute selector */</span><br>
+<span class="keyword">input[type="text"]</span> {<br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="number">1px</span> <span class="string">solid</span> <span class="string">gray</span>;<br>
+}<br>
+<br>
+<span class="keyword">a[href^="https"]</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* Link yang dimulai dengan https */</span><br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">green</span>;<br>
+}<br>
+<br>
+<span class="keyword">img[alt*="logo"]</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* Alt yang BERISI "logo" */</span><br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">200px</span>;<br>
+}<br>
+<br>
+<span class="keyword">a[href$=".pdf"]</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* Link yang berakhir dengan .pdf */</span><br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">red</span>;<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">white</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Pseudo-class: not, is, where */</span><br>
+<span class="keyword">p:not(.highlight)</span> {<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">black</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* p yang TIDAK punya class highlight */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Attribute Selectors</h4>
+                    <p><span class="highlight-key">[attr]</span> memiliki attribute tersebut.</p>
+                    <p><span class="highlight-key">[attr="value"]</span> attribute sama dengan value.</p>
+                    <p><span class="highlight-key">[attr^="val"]</span> attribute DIMULAI dengan val (^=).</p>
+                    <p><span class="highlight-key">[attr$="val"]</span> attribute BERAKHIR dengan val ($=).</p>
+                    <p><span class="highlight-key">[attr*="val"]</span> attribute BERISI val (*=).</p>
+                    <p><span class="highlight-key">:not(selector)</span> TIDAK cocok dengan selector.</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Attribute selectors sangat berguna untuk styling conditional!
+                    </div>
+                </div>
+            </div>
+
+            <h3>3. Advanced Pseudo-classes</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* :nth-child dengan formula */</span><br>
+<span class="keyword">li:nth-child(2n)</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* Setiap baris genap: 2, 4, 6, ... */</span><br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">#f0f0f0</span>;<br>
+}<br>
+<br>
+<span class="keyword">li:nth-child(2n+1)</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* Setiap baris ganjil: 1, 3, 5, ... */</span><br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">white</span>;<br>
+}<br>
+<br>
+<span class="keyword">li:nth-child(3n)</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* Setiap 3 baris: 3, 6, 9, ... */</span><br>
+&nbsp;&nbsp;<span class="property">border-bottom</span>: <span class="number">2px</span> <span class="string">solid</span> <span class="string">blue</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Type selector: hanya elemen bertipe itu */</span><br>
+<span class="keyword">li:nth-of-type(3)</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* li ke-3 (ignore elemen lain) */</span><br>
+&nbsp;&nbsp;<span class="property">font-weight</span>: <span class="string">bold</span>;<br>
+}<br>
+<br>
+<span class="keyword">p:only-child</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* p yang satu-satunya child */</span><br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">red</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan nth-child</h4>
+                    <p><span class="highlight-key">:nth-child(n)</span> elemen ke-n (counting dari 1).</p>
+                    <p><span class="highlight-key">2n</span> = setiap 2x baris (genap: 2, 4, 6...).</p>
+                    <p><span class="highlight-key">2n+1</span> = setiap 2x baris dimulai 1 (ganjil: 1, 3, 5...).</p>
+                    <p><span class="highlight-key">3n</span> = setiap 3x baris (3, 6, 9...).</p>
+                    <p><span class="highlight-key">:nth-of-type</span> hanya count tipe elemen itu (ignore siblings lain).</p>
+                    <div class="example-box">
+                        <strong>🎯 Formula nth-child(an+b):</strong><br>
+                        a=interval, b=offset. Contoh 2n+1 = interval 2, start di 1
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 17: Background & Images -->
+        <section id="backgrounds">
+            <h2>🖼️ Background & Image Properties</h2>
+            
+            <h3>1. Background Properties</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.background-basic</span> {<br>
+&nbsp;&nbsp;<span class="property">background-color</span>: <span class="string">#f0f0f0</span>;<br>
+&nbsp;&nbsp;<span class="property">background-image</span>: <span class="string">url('image.jpg')</span>;<br>
+&nbsp;&nbsp;<span class="property">background-size</span>: <span class="string">cover</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* cover, contain, 100px, 50% */</span><br>
+&nbsp;&nbsp;<span class="property">background-position</span>: <span class="string">center</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* center, top, left, 50px 100px */</span><br>
+&nbsp;&nbsp;<span class="property">background-repeat</span>: <span class="string">no-repeat</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* repeat, repeat-x, repeat-y, no-repeat */</span><br>
+&nbsp;&nbsp;<span class="property">background-attachment</span>: <span class="string">fixed</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* fixed = parallax effect */</span><br>
+}<br>
+<br>
+<span class="comment">/* Shorthand */</span><br>
+<span class="keyword">.background-shorthand</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">url('image.jpg')</span> <span class="string">center</span> <span class="string">cover</span> <span class="string">no-repeat</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Background</h4>
+                    <p><span class="highlight-key">background-color</span> warna background (fallback jika image gagal).</p>
+                    <p><span class="highlight-key">background-image</span> url() untuk menambah gambar.</p>
+                    <p><span class="highlight-key">background-size: cover</span> gambar cover seluruh area (bisa terpotong).</p>
+                    <p><span class="highlight-key">background-size: contain</span> gambar fit dalam area (bisa ada space kosong).</p>
+                    <p><span class="highlight-key">background-position</span> mengatur posisi gambar (center, top, left, dsb).</p>
+                    <p><span class="highlight-key">background-attachment: fixed</span> gambar tidak ikut scroll (parallax effect).</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Selalu set background-color fallback jika menggunakan background-image!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Multiple Backgrounds & Image Sizing</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Multiple backgrounds */</span><br>
+<span class="keyword">.multiple-bg</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">url('top-image.png')</span> <span class="string">top center</span> <span class="string">no-repeat</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">url('bottom-image.png')</span> <span class="string">bottom center</span> <span class="string">no-repeat</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">linear-gradient</span>(<span class="number">180deg</span>, <span class="string">blue</span>, <span class="string">green</span>);<br>
+}<br>
+<br>
+<span class="comment">/* Image responsive */</span><br>
+<span class="keyword">img</span> {<br>
+&nbsp;&nbsp;<span class="property">max-width</span>: <span class="number">100%</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="string">auto</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Gambar menyesuaikan width container */</span><br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">block</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Hapus inline gap di bawah img */</span><br>
+}<br>
+<br>
+<span class="comment">/* Object-fit: crop/fill image */</span><br>
+<span class="keyword">img.thumbnail</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">200px</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="number">200px</span>;<br>
+&nbsp;&nbsp;<span class="property">object-fit</span>: <span class="string">cover</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* cover, contain, fill, scale-down */</span><br>
+&nbsp;&nbsp;<span class="property">object-position</span>: <span class="string">center</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Multiple Backgrounds</h4>
+                    <p><span class="highlight-key">Multiple backgrounds</span> pisahkan dengan koma (,) untuk layer multiple.</p>
+                    <p><span class="highlight-key">background-size</span> bisa berbeda untuk setiap layer.</p>
+                    <p><span class="highlight-key">max-width: 100%; height: auto</span> membuat image responsive.</p>
+                    <p><span class="highlight-key">object-fit: cover</span> crop image untuk fit container (seperti background-size).</p>
+                    <p><span class="highlight-key">object-fit: contain</span> image fit dalam container tanpa crop.</p>
+                    <div class="example-box">
+                        <strong>🎯 object-fit values:</strong> fill | contain | cover | scale-down
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 18: CSS Filters & Effects -->
+        <section id="filters">
+            <h2>✨ CSS Filters & Visual Effects</h2>
+            
+            <h3>1. CSS Filter Effects</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">img</span> {<br>
+&nbsp;&nbsp;<span class="property">filter</span>: <span class="string">blur</span>(<span class="number">5px</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Blur 5px */</span><br>
+}<br>
+<br>
+<span class="keyword">.grayscale</span> {<br>
+&nbsp;&nbsp;<span class="property">filter</span>: <span class="string">grayscale</span>(<span class="number">100%</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* 0% = normal, 100% = full grayscale */</span><br>
+}<br>
+<br>
+<span class="keyword">.brightness</span> {<br>
+&nbsp;&nbsp;<span class="property">filter</span>: <span class="string">brightness</span>(<span class="number">150%</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* 0% = black, 100% = normal, 200% = lebih cerah */</span><br>
+}<br>
+<br>
+<span class="keyword">.contrast</span> {<br>
+&nbsp;&nbsp;<span class="property">filter</span>: <span class="string">contrast</span>(<span class="number">80%</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* 0% = gray, 100% = normal, 200% = lebih kontras */</span><br>
+}<br>
+<br>
+<span class="keyword">.saturate</span> {<br>
+&nbsp;&nbsp;<span class="property">filter</span>: <span class="string">saturate</span>(<span class="number">200%</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* 0% = no color, 100% = normal, 200% = vibrant */</span><br>
+}<br>
+<br>
+<span class="keyword">.hue-rotate</span> {<br>
+&nbsp;&nbsp;<span class="property">filter</span>: <span class="string">hue-rotate</span>(<span class="number">90deg</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Putar warna (0-360deg) */</span><br>
+}<br>
+<br>
+<span class="keyword">.sepia</span> {<br>
+&nbsp;&nbsp;<span class="property">filter</span>: <span class="string">sepia</span>(<span class="number">100%</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Vintage brown tone */</span><br>
+}<br>
+<br>
+<span class="comment">/* Combine multiple filters */</span><br>
+<span class="keyword">.multi-filter</span> {<br>
+&nbsp;&nbsp;<span class="property">filter</span>: <span class="string">brightness</span>(<span class="number">120%</span>) <span class="string">contrast</span>(<span class="number">110%</span>) <span class="string">saturate</span>(<span class="number">150%</span>);<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan CSS Filters</h4>
+                    <p><span class="highlight-key">blur(px)</span> membuat elemen blur (0px = normal).</p>
+                    <p><span class="highlight-key">grayscale(%)</span> convert ke grayscale (0% = normal, 100% = full gray).</p>
+                    <p><span class="highlight-key">brightness(%)</span> mengatur brightness (100% = normal).</p>
+                    <p><span class="highlight-key">contrast(%)</span> mengatur contrast (100% = normal).</p>
+                    <p><span class="highlight-key">saturate(%)</span> mengatur saturasi warna (100% = normal).</p>
+                    <p><span class="highlight-key">hue-rotate(deg)</span> putar warna dalam color wheel (0-360deg).</p>
+                    <p><span class="highlight-key">sepia(%)</span> membuat vintage tone brown (cocok untuk foto lama).</p>
+                    <div class="example-box">
+                        <strong>🎯 Bonus filters:</strong> invert() | drop-shadow() | opacity()
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Backdrop Filter (Glassmorphism)</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.glass-effect</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: rgba(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.1</span>);<br>
+&nbsp;&nbsp;<span class="property">backdrop-filter</span>: <span class="string">blur</span>(<span class="number">10px</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Blur background di belakang elemen */</span><br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="number">1px</span> <span class="string">solid</span> rgba(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.2</span>);<br>
+&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="number">10px</span>;<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">20px</span>;<br>
+}<br>
+<br>
+<span class="keyword">.glass-card</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: rgba(<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0.1</span>);<br>
+&nbsp;&nbsp;<span class="property">backdrop-filter</span>: <span class="string">blur</span>(<span class="number">20px</span>) <span class="string">brightness</span>(<span class="number">90%</span>);<br>
+&nbsp;&nbsp;<span class="comment">/* Combine filters */</span><br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">white</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Backdrop Filter</h4>
+                    <p><span class="highlight-key">backdrop-filter</span> apply filter ke BACKGROUND di belakang elemen (glassmorphism effect).</p>
+                    <p>Berbeda dengan <span class="highlight-key">filter</span> yang apply ke elemen itu sendiri.</p>
+                    <p>Cocok untuk: modal overlay, glass navbar, card dengan background blur.</p>
+                    <p>Gunakan dengan <span class="highlight-key">rgba() semi-transparent</span> untuk hasil optimal.</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Glassmorphism effect trending di design modern, tapi perhatikan browser support!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 19: Accessibility in CSS -->
+        <section id="accessibility">
+            <h2>♿ Accessibility in CSS</h2>
+            
+            <h3>1. Focus States & Visual Indicators</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Always style :focus for keyboard users */</span><br>
+<span class="keyword">button:focus</span>, <span class="keyword">a:focus</span>, <span class="keyword">input:focus</span> {<br>
+&nbsp;&nbsp;<span class="property">outline</span>: <span class="number">2px</span> <span class="string">solid</span> <span class="string">#0066cc</span>;<br>
+&nbsp;&nbsp;<span class="property">outline-offset</span>: <span class="number">2px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* JANGAN gunakan outline: none tanpa replace! */</span><br>
+}<br>
+<br>
+<span class="keyword">a:focus-visible</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* Focus hanya saat keyboard navigation */</span><br>
+&nbsp;&nbsp;<span class="property">outline</span>: <span class="number">3px</span> <span class="string">dashed</span> <span class="string">blue</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Color contrast: min 4.5:1 untuk normal text */</span><br>
+<span class="keyword">body</span> {<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">#1a1a1a</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Dark gray on white = 12:1 contrast ✅ */</span><br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">white</span>;<br>
+}<br>
+<br>
+<span class="keyword">.disabled-button</span> {<br>
+&nbsp;&nbsp;<span class="property">opacity</span>: <span class="number">0.5</span>;<br>
+&nbsp;&nbsp;<span class="property">cursor</span>: <span class="string">not-allowed</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Visual feedback untuk disabled state */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Accessibility</h4>
+                    <p><span class="highlight-key">:focus</span> styling WAJIB untuk keyboard users (accessibility requirement).</p>
+                    <p><span class="highlight-key">:focus-visible</span> focus hanya saat keyboard navigation (tidak saat mouse click).</p>
+                    <p><span class="highlight-key">outline</span> jangan dihapus tanpa custom focus style pengganti!</p>
+                    <p><span class="highlight-key">Color contrast</span> minimal 4.5:1 untuk text normal (WCAG AA standard).</p>
+                    <p><span class="highlight-key">cursor: not-allowed</span> visual hint untuk disabled elements.</p>
+                    <div class="example-box">
+                        <strong>⚠️ JANGAN:</strong> outline: none tanpa custom focus style!<br>
+                        <strong>✅ LAKUKAN:</strong> Buat custom outline atau box-shadow untuk focus!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Responsive Text & Reading</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">body</span> {<br>
+&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">16px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Min 16px untuk mobile readability */</span><br>
+&nbsp;&nbsp;<span class="property">line-height</span>: <span class="number">1.5</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Min 1.5 untuk readability */</span><br>
+&nbsp;&nbsp;<span class="property">letter-spacing</span>: <span class="number">0.5px</span>;<br>
+&nbsp;&nbsp;<span class="property">word-spacing</span>: <span class="number">2px</span>;<br>
+}<br>
+<br>
+<span class="keyword">p</span> {<br>
+&nbsp;&nbsp;<span class="property">max-width</span>: <span class="number">70ch</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Max 70 characters per line (readable) */</span><br>
+&nbsp;&nbsp;<span class="property">margin</span>: <span class="number">1.5em</span> <span class="number">0</span>;<br>
+}<br>
+<br>
+<span class="keyword">@media</span> (<span class="attr">prefers-reduced-motion</span>: <span class="string">reduce</span>) {<br>
+&nbsp;&nbsp;<span class="keyword">*</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">animation</span>: <span class="string">none !important</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">transition</span>: <span class="string">none !important</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">/* Respect user motion preference */</span><br>
+&nbsp;&nbsp;}<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Accessible Typography</h4>
+                    <p><span class="highlight-key">font-size: 16px minimum</span> pada mobile untuk readability.</p>
+                    <p><span class="highlight-key">line-height: 1.5+</span> jarak baris minimal untuk comfortable reading.</p>
+                    <p><span class="highlight-key">max-width: 70ch</span> optimal untuk reading (ch = character unit).</p>
+                    <p><span class="highlight-key">@media (prefers-reduced-motion)</span> respect user animation preference.</p>
+                    <p>Beberapa users mengalami vertigo/epilepsy dari animasi bergerak cepat.</p>
+                    <div class="tip-box">
+                        <strong>💡 Tips:</strong> Selalu cek prefers-reduced-motion untuk inclusive design!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 20: Best Practices & Performance -->
+        <section id="best-practices">
+            <h2>⭐ Best Practices & Performance</h2>
+            
+            <h3>1. CSS Performance & Code Organization</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* 1. USE CLASSES, not IDs (better specificity) */</span><br>
+<span class="keyword">.button</span> { }<br>
+<span class="comment">/* ✅ Good: reusable, specificity 0-1-0 */</span><br>
+<br>
+<span class="keyword">#button</span> { }<br>
+<span class="comment">/* ❌ Bad: hard to override, specificity 1-0-0 */</span><br>
+<br>
+<span class="comment">/* 2. AVOID !important (breaks cascade) */</span><br>
+<span class="keyword">.btn-primary</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">blue</span>;<br>
+}<br>
+<br>
+<span class="keyword">.btn-primary:hover</span> {<br>
+&nbsp;&nbsp;<span class="property">background</span>: <span class="string">darkblue</span>;<br>
+}<br>
+<br>
+<span class="comment">/* 3. AVOID nested selectors (unless necessary) */</span><br>
+<span class="keyword">.nav ul li a</span> { }<br>
+<span class="comment">/* ❌ Overly specific, brittle */</span><br>
+<br>
+<span class="keyword">.nav-link</span> { }<br>
+<span class="comment">/* ✅ Better: flat structure, maintainable */</span><br>
+<br>
+<span class="comment">/* 4. USE shorthand properties */</span><br>
+<span class="keyword">.box</span> {<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">10px</span> <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* ✅ Good */</span><br>
+}<br>
+<br>
+<span class="keyword">.box</span> {<br>
+&nbsp;&nbsp;<span class="property">padding-top</span>: <span class="number">10px</span>;<br>
+&nbsp;&nbsp;<span class="property">padding-right</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="property">padding-bottom</span>: <span class="number">10px</span>;<br>
+&nbsp;&nbsp;<span class="property">padding-left</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* ❌ Verbose, boros bytes */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 CSS Best Practices</h4>
+                    <p><span class="highlight-key">Gunakan classes</span> daripada IDs untuk styling (lebih fleksibel).</p>
+                    <p><span class="highlight-key">Hindari !important</span> kecuali truly necessary (merusak cascade).</p>
+                    <p><span class="highlight-key">Minimal nesting</span> 2-3 level untuk specificity yang rendah.</p>
+                    <p><span class="highlight-key">Gunakan shorthand</span> margin, padding, border untuk file size lebih kecil.</p>
+                    <p><span class="highlight-key">Naming convention</span> gunakan kebab-case (.button-primary).</p>
+                    <div class="example-box">
+                        <strong>🎯 CSS Specificity:</strong><br>
+                        element(0-0-1) < class(0-1-0) < ID(1-0-0)<br>
+                        Rendah = lebih fleksibel!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Common CSS Mistakes & Solutions</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* ❌ MISTAKE: Forget to set box-sizing */</span><br>
+<span class="keyword">.box</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">100px</span>;<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Total width = 140px (padding included) */</span><br>
+}<br>
+<br>
+<span class="comment">/* ✅ SOLUTION */</span><br>
+* {<br>
+&nbsp;&nbsp;<span class="property">box-sizing</span>: <span class="string">border-box</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Total width = 100px (padding included) */</span><br>
+}<br>
+<br>
+<span class="comment">/* ❌ MISTAKE: Images dengan inline gap */</span><br>
+<span class="keyword">img</span> {<br>
+&nbsp;&nbsp;<span class="comment">/* display: inline = 4px gap di bawah */</span><br>
+}<br>
+<br>
+<span class="comment">/* ✅ SOLUTION */</span><br>
+<span class="keyword">img</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">block</span>;<br>
+}<br>
+<br>
+<span class="comment">/* ❌ MISTAKE: Margin collapse */</span><br>
+<span class="keyword">h1</span> { <span class="property">margin-bottom</span>: <span class="number">20px</span>; }<br>
+<span class="keyword">p</span> { <span class="property">margin-top</span>: <span class="number">20px</span>; }<br>
+<span class="comment">/* Margins collapse = gap hanya 20px, bukan 40px! */</span><br>
+<br>
+<span class="comment">/* ✅ SOLUTION: gunakan padding parent */</span><br>
+<span class="keyword">section</span> {<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">20px</span> <span class="number">0</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Common Mistakes & Fixes</h4>
+                    <p><span class="highlight-key">Lupa box-sizing</span>: padding/border menambah width. Selalu set box-sizing: border-box!</p>
+                    <p><span class="highlight-key">Images inline gap</span>: img default display: inline, set display: block untuk hilangkan gap.</p>
+                    <p><span class="highlight-key">Margin collapse</span>: margins vertical collapse menjadi 1. Gunakan padding pada parent.</p>
+                    <p><span class="highlight-key">Floating issues</span>: gunakan clearfix atau overflow: hidden pada parent.</p>
+                    <p><span class="highlight-key">Z-index tidak bekerja</span>: z-index hanya bekerja dengan position: absolute/fixed/relative/sticky!</p>
+                    <div class="tip-box">
+                        <strong>💡 Pro Tips:</strong> Baca browser DevTools untuk debug CSS issues!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 21: Semantic HTML -->
+        <section id="semantic-html">
+            <h2>📖 Semantic HTML</h2>
+            
+            <h3>1. Semantic Elements vs Divs</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="comment">/* ❌ Non-semantic: bermakna dari class saja */</span><br>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"header"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"nav"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span><br>
+<span class="tag">&lt;/div&gt;</span><br>
+<br>
+<span class="comment">/* ✅ Semantic: bermakna dari HTML saja */</span><br>
+<span class="tag">&lt;header&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;nav&gt;</span>...<span class="tag">&lt;/nav&gt;</span><br>
+<span class="tag">&lt;/header&gt;</span><br>
+<br>
+<span class="comment">/* ✅ Common semantic tags */</span><br>
+<span class="tag">&lt;header&gt;</span> ...<span class="tag">&lt;/header&gt;</span><br>
+<span class="tag">&lt;nav&gt;</span> ...<span class="tag">&lt;/nav&gt;</span><br>
+<span class="tag">&lt;main&gt;</span> ...<span class="tag">&lt;/main&gt;</span><br>
+<span class="tag">&lt;article&gt;</span> ...<span class="tag">&lt;/article&gt;</span><br>
+<span class="tag">&lt;section&gt;</span> ...<span class="tag">&lt;/section&gt;</span><br>
+<span class="tag">&lt;aside&gt;</span> ...<span class="tag">&lt;/aside&gt;</span><br>
+<span class="tag">&lt;footer&gt;</span> ...<span class="tag">&lt;/footer&gt;</span><br>
+<span class="tag">&lt;figure&gt;</span> ...<span class="tag">&lt;/figure&gt;</span><br>
+<span class="tag">&lt;figcaption&gt;</span> ...<span class="tag">&lt;/figcaption&gt;</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Semantic HTML</h4>
+                    <p><span class="highlight-key">Semantic HTML</span> menggunakan tag yang bermakna (header, nav, article, footer).</p>
+                    <p><span class="highlight-key">header</span> konten intro/header halaman.</p>
+                    <p><span class="highlight-key">nav</span> navigation menu.</p>
+                    <p><span class="highlight-key">main</span> konten utama halaman (hanya 1 per page).</p>
+                    <p><span class="highlight-key">article</span> konten independent (blog post, news, forum).</p>
+                    <p><span class="highlight-key">section</span> kelompok konten thematic dengan heading.</p>
+                    <p><span class="highlight-key">aside</span> sidebar, related links, advertisements.</p>
+                    <p><span class="highlight-key">footer</span> footer halaman.</p>
+                    <div class="tip-box">
+                        <strong>✅ Keuntungan Semantic:</strong> SEO lebih baik, accessibility lebih mudah, kode lebih readable!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Text Semantic Tags</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="comment">/* Emphasis tags */</span><br>
+<span class="tag">&lt;em&gt;</span>Emphasized text<span class="tag">&lt;/em&gt;</span><br>
+<span class="comment">/* Italic, bermakna: stress emphasis */</span><br>
+<br>
+<span class="tag">&lt;strong&gt;</span>Important text<span class="tag">&lt;/strong&gt;</span><br>
+<span class="comment">/* Bold, bermakna: strong importance */</span><br>
+<br>
+<span class="tag">&lt;mark&gt;</span>Highlighted text<span class="tag">&lt;/mark&gt;</span><br>
+<span class="comment">/* Yellow highlight, untuk highlighting */</span><br>
+<br>
+<span class="tag">&lt;small&gt;</span>Side comment<span class="tag">&lt;/small&gt;</span><br>
+<span class="comment">/* Small print, disclaimers, copyright */</span><br>
+<br>
+<span class="tag">&lt;code&gt;</span>const x = 5;<span class="tag">&lt;/code&gt;</span><br>
+<span class="comment">/* Code snippets */</span><br>
+<br>
+<span class="tag">&lt;kbd&gt;</span>Ctrl+S<span class="tag">&lt;/kbd&gt;</span><br>
+<span class="comment">/* Keyboard input */</span><br>
+<br>
+<span class="tag">&lt;samp&gt;</span>Output<span class="tag">&lt;/samp&gt;</span><br>
+<span class="comment">/* Sample output */</span><br>
+<br>
+<span class="tag">&lt;abbr</span> <span class="attr">title</span>=<span class="string">"HyperText Markup Language"</span><span class="tag">&gt;</span>HTML<span class="tag">&lt;/abbr&gt;</span><br>
+<span class="comment">/* Abbreviations dengan explanation */</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Text Semantic Tags</h4>
+                    <p><span class="highlight-key">em vs i</span>: em = semantic emphasis (important), i = italic (visual).</p>
+                    <p><span class="highlight-key">strong vs b</span>: strong = semantic importance, b = bold (visual).</p>
+                    <p><span class="highlight-key">mark</span> untuk highlight teks penting.</p>
+                    <p><span class="highlight-key">small</span> untuk small print, copyright, disclaimers.</p>
+                    <p><span class="highlight-key">code, kbd, samp</span> untuk technical content (screen readers akan membedakan).</p>
+                    <p><span class="highlight-key">abbr dengan title</span> untuk accessibility (hover tooltip).</p>
+                    <div class="example-box">
+                        <strong>💡 Remember:</strong> Gunakan semantic tags untuk makna, bukan visual styling!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 22: Data Attributes & Meta Tags -->
+        <section id="data-attributes">
+            <h2>🏷️ Data Attributes & Meta Tags</h2>
+            
+            <h3>1. Custom Data Attributes</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="tag">&lt;div</span> <span class="attr">data-product-id</span>=<span class="string">"12345"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">data-price</span>=<span class="string">"99.99"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">data-category</span>=<span class="string">"electronics"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">data-in-stock</span>=<span class="string">"true"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;Product<br>
+<span class="tag">&lt;/div&gt;</span><br>
+<br>
+<span class="comment">/* Access dengan CSS */</span><br>
+<span class="keyword">div[data-in-stock="true"]</span> {<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">green</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Access dengan JavaScript */</span><br>
+<span class="keyword">const</span> <span class="keyword">productId</span> = <span class="keyword">element</span>.<span class="property">dataset</span>.<span class="property">productId</span>;<br>
+<span class="keyword">const</span> <span class="keyword">price</span> = <span class="keyword">element</span>.<span class="property">dataset</span>.<span class="property">price</span>;
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Data Attributes</h4>
+                    <p><span class="highlight-key">data-*</span> atribut custom untuk menyimpan data di HTML.</p>
+                    <p>Dimulai dengan <span class="highlight-key">data-</span>, diikuti lowercase dengan hyphen.</p>
+                    <p><span class="highlight-key">dataset</span> property JS untuk akses data attributes (camelCase).</p>
+                    <p>data-product-id → element.dataset.productId (kebab-case → camelCase).</p>
+                    <p>Bisa diakses dari CSS dengan attribute selectors.</p>
+                    <div class="tip-box">
+                        <strong>💡 Use Cases:</strong> Menyimpan IDs, prices, filters, configs tanpa class names!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Important Meta Tags</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="comment">/* Charset & Viewport (WAJIB!) */</span><br>
+<span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="string">"UTF-8"</span><span class="tag">&gt;</span><br>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="string">"viewport"</span> <span class="attr">content</span>=<span class="string">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span><br>
+<br>
+<span class="comment">/* SEO Meta Tags */</span><br>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="string">"description"</span> <span class="attr">content</span>=<span class="string">"Short description for search results"</span><span class="tag">&gt;</span><br>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="string">"keywords"</span> <span class="attr">content</span>=<span class="string">"keyword1, keyword2, keyword3"</span><span class="tag">&gt;</span><br>
+<br>
+<span class="comment">/* Social Media (Open Graph) */</span><br>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="string">"og:title"</span> <span class="attr">content</span>=<span class="string">"Page Title"</span><span class="tag">&gt;</span><br>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="string">"og:description"</span> <span class="attr">content</span>=<span class="string">"Description"</span><span class="tag">&gt;</span><br>
+<span class="tag">&lt;meta</span> <span class="attr">property</span>=<span class="string">"og:image"</span> <span class="attr">content</span>=<span class="string">"image.jpg"</span><span class="tag">&gt;</span><br>
+<br>
+<span class="comment">/* Browser & Device */</span><br>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="string">"theme-color"</span> <span class="attr">content</span>=<span class="string">"#667eea"</span><span class="tag">&gt;</span><br>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="string">"apple-mobile-web-app-capable"</span> <span class="attr">content</span>=<span class="string">"yes"</span><span class="tag">&gt;</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Meta Tags</h4>
+                    <p><span class="highlight-key">charset="UTF-8"</span> WAJIB - character encoding untuk bahasa non-ASCII.</p>
+                    <p><span class="highlight-key">viewport</span> WAJIB - untuk mobile responsiveness.</p>
+                    <p><span class="highlight-key">description</span> muncul di Google search results (max 160 char).</p>
+                    <p><span class="highlight-key">og:title, og:description, og:image</span> untuk preview saat share di social media.</p>
+                    <p><span class="highlight-key">theme-color</span> ubah warna address bar di mobile.</p>
+                    <div class="tip-box">
+                        <strong>💡 SEO Tips:</strong> Meta description penting untuk click-through rate dari Google!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 23: Box Model Deep Dive -->
+        <section id="box-model-deep">
+            <h2>📏 Box Model Deep Dive</h2>
+            
+            <h3>1. Complete Box Model Calculation</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.box</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">200px</span>;<br>
+&nbsp;&nbsp;<span class="property">height</span>: <span class="number">100px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Content: 200x100 */</span><br>
+<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Content + Padding = 240x140 */</span><br>
+<br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="number">10px</span> <span class="string">solid</span> <span class="string">black</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Content + Padding + Border = 260x160 */</span><br>
+<br>
+&nbsp;&nbsp;<span class="property">margin</span>: <span class="number">30px</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Jarak ke elemen lain (tidak mempengaruhi size) */</span><br>
+}<br>
+<br>
+<span class="comment">/* Dengan box-sizing: border-box */</span><br>
+<span class="keyword">.box-border-box</span> {<br>
+&nbsp;&nbsp;<span class="property">box-sizing</span>: <span class="string">border-box</span>;<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">200px</span>;<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">20px</span>;<br>
+&nbsp;&nbsp;<span class="property">border</span>: <span class="number">10px</span> <span class="string">solid</span> <span class="string">black</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Total width masih 200px! (padding + border included) */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Box Model</h4>
+                    <p><span class="highlight-key">Content Box (default)</span>: width = konten saja.</p>
+                    <p><span class="highlight-key">Padding</span>: ruang DALAM border, background color termasuk padding.</p>
+                    <p><span class="highlight-key">Border</span>: garis di sekitar padding.</p>
+                    <p><span class="highlight-key">Margin</span>: ruang LUAR border, transparent (tidak ada background).</p>
+                    <p><span class="highlight-key">box-sizing: border-box</span> width = content + padding + border (recommended!).</p>
+                    <div class="example-box">
+                        <strong>📐 Formula Total Width:</strong><br>
+                        - content-box (default): width + padding + border + margin<br>
+                        - border-box: width (includes padding + border)
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Margin Collapse & Stacking Context</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS & HTML</h4>
+                    <code>
+<span class="keyword">h1</span> { <span class="property">margin-bottom</span>: <span class="number">30px</span>; }<br>
+<span class="keyword">p</span> { <span class="property">margin-top</span>: <span class="number">20px</span>; }<br>
+<br>
+<span class="comment">/* Gap = MAX(30px, 20px) = 30px, BUKAN 50px! */</span><br>
+<span class="comment">/* Ini disebut MARGIN COLLAPSE */</span><br>
+<br>
+<span class="comment">/* SOLUSI 1: Gunakan padding parent */</span><br>
+<span class="keyword">section</span> { <span class="property">padding-top</span>: <span class="number">30px</span>; }<br>
+<br>
+<span class="comment">/* SOLUSI 2: Overflow (create new block formatting context) */</span><br>
+<span class="keyword">.parent</span> { <span class="property">overflow</span>: <span class="string">hidden</span>; }<br>
+<br>
+<span class="comment">/* SOLUSI 3: Flexbox/Grid (no margin collapse) */</span><br>
+<span class="keyword">.parent</span> { <span class="property">display</span>: <span class="string">flex</span>; <span class="property">flex-direction</span>: <span class="string">column</span>; }
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Margin Collapse</h4>
+                    <p><span class="highlight-key">Margin collapse</span> vertical margins dari elemen berbeda merge menjadi 1.</p>
+                    <p>Gap = MAX(margin1, margin2), bukan jumlahan!</p>
+                    <p>Hanya terjadi pada <span class="highlight-key">vertical margins</span> (top/bottom), bukan horizontal.</p>
+                    <p><span class="highlight-key">Solutions:</span> padding parent, overflow, flexbox/grid, atau border/padding.</p>
+                    <div class="tip-box">
+                        <strong>💡 Pro Tip:</strong> Gunakan Flexbox/Grid untuk layout modern tanpa margin collapse issues!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 24: Print Styles & Media Types -->
+        <section id="print-styles">
+            <h2>🖨️ Print Styles & Media Types</h2>
+            
+            <h3>1. Print CSS</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Hide elements when printing */</span><br>
+<span class="keyword">@media</span> <span class="string">print</span> {<br>
+&nbsp;&nbsp;<span class="keyword">nav</span>, <span class="keyword">footer</span>, <span class="keyword">.sidebar</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display</span>: <span class="string">none</span>;<br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="comment">/* Optimize for print */</span><br>
+&nbsp;&nbsp;<span class="keyword">body</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">background</span>: <span class="string">white</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">color</span>: <span class="string">black</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">font-size</span>: <span class="number">12pt</span>;<br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="comment">/* Page break control */</span><br>
+&nbsp;&nbsp;<span class="keyword">.page-break</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">page-break-after</span>: <span class="string">always</span>;<br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="keyword">h2</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">page-break-before</span>: <span class="string">avoid</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">/* Hindari heading di akhir halaman */</span><br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="keyword">a</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">text-decoration</span>: <span class="string">underline</span>;<br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="keyword">a::after</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">content</span>: <span class="string">" ("</span> <span class="string">attr(href)</span> <span class="string">")"</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">/* Show URL di print */</span><br>
+&nbsp;&nbsp;}<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Print CSS</h4>
+                    <p><span class="highlight-key">@media print</span> CSS yang hanya berlaku saat printing.</p>
+                    <p>Sembunyikan navigation, sidebar, footer yang tidak perlu di print.</p>
+                    <p><span class="highlight-key">page-break-after: always</span> force halaman baru.</p>
+                    <p><span class="highlight-key">page-break-before: avoid</span> hindari page break sebelum elemen.</p>
+                    <p><span class="highlight-key">font-size: 12pt</span> gunakan pt (points) untuk print, bukan px.</p>
+                    <p><span class="highlight-key">a::after { content: attr(href) }</span> tampilkan URL saat print.</p>
+                    <div class="tip-box">
+                        <strong>💡 Best Practice:</strong> Selalu test print preview (Ctrl+P) untuk dokumen penting!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Media Query Features</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Screen media type */</span><br>
+<span class="keyword">@media</span> <span class="string">screen</span> <span class="attr">and</span> (<span class="attr">max-width</span>: <span class="number">768px</span>) {<br>
+&nbsp;&nbsp;<span class="keyword">body</span> { <span class="property">font-size</span>: <span class="number">14px</span>; }<br>
+}<br>
+<br>
+<span class="comment">/* Orientation: landscape vs portrait */</span><br>
+<span class="keyword">@media</span> (<span class="attr">orientation</span>: <span class="string">portrait</span>) {<br>
+&nbsp;&nbsp;<span class="keyword">.sidebar</span> { <span class="property">display</span>: <span class="string">none</span>; }<br>
+}<br>
+<br>
+<span class="comment">/* Dark mode */</span><br>
+<span class="keyword">@media</span> (<span class="attr">prefers-color-scheme</span>: <span class="string">dark</span>) {<br>
+&nbsp;&nbsp;<span class="keyword">body</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">background</span>: <span class="string">#1a1a1a</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">color</span>: <span class="string">white</span>;<br>
+&nbsp;&nbsp;}<br>
+}<br>
+<br>
+<span class="comment">/* High DPI screens (retina) */</span><br>
+<span class="keyword">@media</span> (<span class="attr">min-device-pixel-ratio</span>: <span class="number">2</span>) {<br>
+&nbsp;&nbsp;<span class="keyword">img</span> { <span class="property">image-rendering</span>: <span class="string">auto</span>; }<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Media Query Features</h4>
+                    <p><span class="highlight-key">@media screen</span> khusus untuk monitor/mobile (bukan print).</p>
+                    <p><span class="highlight-key">orientation: portrait/landscape</span> detect device orientation.</p>
+                    <p><span class="highlight-key">prefers-color-scheme: dark</span> respect user dark mode preference.</p>
+                    <p><span class="highlight-key">prefers-reduced-motion: reduce</span> respect motion-sensitive users.</p>
+                    <p><span class="highlight-key">min-device-pixel-ratio</span> untuk retina/high-DPI displays.</p>
+                    <div class="example-box">
+                        <strong>🎯 Media Types:</strong> screen | print | speech | all
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 25: Advanced Layout Techniques -->
+        <section id="advanced-layout">
+            <h2>🎨 Advanced Layout Techniques</h2>
+            
+            <h3>1. Subgrid & Named Grid Areas</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="keyword">.layout</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">grid</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-areas</span>: <br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"header header header"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"sidebar main main"</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"footer footer footer"</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="number">200px</span> <span class="number">1fr</span> <span class="number">1fr</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-rows</span>: <span class="string">auto</span> <span class="number">1fr</span> <span class="string">auto</span>;<br>
+&nbsp;&nbsp;<span class="property">gap</span>: <span class="number">20px</span>;<br>
+}<br>
+<br>
+<span class="keyword">header</span> { <span class="property">grid-area</span>: <span class="string">header</span>; }<br>
+<span class="keyword">nav</span> { <span class="property">grid-area</span>: <span class="string">sidebar</span>; }<br>
+<span class="keyword">main</span> { <span class="property">grid-area</span>: <span class="string">main</span>; }<br>
+<span class="keyword">footer</span> { <span class="property">grid-area</span>: <span class="string">footer</span>; }<br>
+<br>
+<span class="comment">/* Subgrid: inherit parent grid */</span><br>
+<span class="keyword">.nested-grid</span> {<br>
+&nbsp;&nbsp;<span class="property">display</span>: <span class="string">grid</span>;<br>
+&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="string">subgrid</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Inherit 3 columns dari parent */</span><br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Named Grid Areas</h4>
+                    <p><span class="highlight-key">grid-template-areas</span> define named areas dengan visual representation.</p>
+                    <p><span class="highlight-key">grid-area</span> assign elemen ke named area.</p>
+                    <p>Lebih readable dan maintainable daripada grid-column/grid-row!</p>
+                    <p><span class="highlight-key">subgrid</span> child grid inherit columns/rows dari parent (browser support growing).</p>
+                    <div class="example-box">
+                        <strong>💡 Keuntungan:</strong> Visual layout representation, mudah di-rearrange responsive!
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Aspect Ratio & Container Queries</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Aspect ratio: maintain ratio saat resize */</span><br>
+<span class="keyword">.video-container</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">100%</span>;<br>
+&nbsp;&nbsp;<span class="property">aspect-ratio</span>: <span class="number">16</span> / <span class="number">9</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* 16:9 aspect ratio (YouTube) */</span><br>
+}<br>
+<br>
+<span class="keyword">.square-image</span> {<br>
+&nbsp;&nbsp;<span class="property">width</span>: <span class="number">100%</span>;<br>
+&nbsp;&nbsp;<span class="property">aspect-ratio</span>: <span class="number">1</span> / <span class="number">1</span>;<br>
+&nbsp;&nbsp;<span class="comment">/* Perfect square */</span><br>
+}<br>
+<br>
+<span class="comment">/* Container query: responsive based on parent size */</span><br>
+<span class="keyword">@container</span> (<span class="attr">min-width</span>: <span class="number">400px</span>) {<br>
+&nbsp;&nbsp;<span class="keyword">.card</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display</span>: <span class="string">grid</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">grid-template-columns</span>: <span class="number">1fr</span> <span class="number">1fr</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">/* 2 kolom jika parent ≥ 400px */</span><br>
+&nbsp;&nbsp;}<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Aspect Ratio & Container Queries</h4>
+                    <p><span class="highlight-key">aspect-ratio</span> maintain aspect ratio otomatis saat width/height berubah.</p>
+                    <p>Contoh: 16/9 = widescreen, 1/1 = square, 4/3 = classic TV.</p>
+                    <p><span class="highlight-key">@container</span> media query based on parent container size (bukan viewport).</p>
+                    <p>Sangat berguna untuk reusable components dengan flexible layouts!</p>
+                    <div class="tip-box">
+                        <strong>⚠️ Browser Support:</strong> aspect-ratio well-supported, container queries masih experimental!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 26: Accessibility Deep Dive -->
+        <section id="accessibility-deep">
+            <h2>♿ Accessibility Deep Dive</h2>
+
+            <h3>1. ARIA Roles & Landmarks</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="comment">/* Landmarks membantu screen readers */</span><br>
+<span class="tag">&lt;header</span> <span class="attr">role</span>=<span class="string">"banner"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/header&gt;</span><br>
+<span class="tag">&lt;nav</span> <span class="attr">role</span>=<span class="string">"navigation"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/nav&gt;</span><br>
+<span class="tag">&lt;main</span> <span class="attr">role</span>=<span class="string">"main"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/main&gt;</span><br>
+<span class="tag">&lt;aside</span> <span class="attr">role</span>=<span class="string">"complementary"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/aside&gt;</span><br>
+<span class="tag">&lt;footer</span> <span class="attr">role</span>=<span class="string">"contentinfo"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/footer&gt;</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan ARIA & Landmarks</h4>
+                    <p>Landmarks (<span class="highlight-key">banner, navigation, main, complementary, contentinfo</span>) membantu assistive tech menavigasi halaman.</p>
+                    <p>Gunakan ARIA roles saat elemen non-semantic digunakan, tapi jangan berlebihan jika semantic element sudah tersedia.</p>
+                    <div class="tip-box">
+                        <strong>✔️ Praktik:</strong> Prefer semantic HTML lalu tambahkan ARIA hanya bila perlu.
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Keyboard Navigation & Focus Management</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML & CSS</h4>
+                    <code>
+<span class="comment">/* Fokus visible */</span><br>
+<span class="keyword">:focus-visible</span> {<br>
+&nbsp;&nbsp;<span class="property">outline</span>: <span class="string">3px solid</span> <span class="string">#ffd54f</span>;<br>
+&nbsp;&nbsp;<span class="property">outline-offset</span>: <span class="number">2px</span>;<br>
+}<br>
+<br>
+<span class="comment">/* Skip link untuk keyboard users */</span><br>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="string">"#main-content"</span> <span class="attr">class</span>=<span class="string">"skip-link"</span><span class="tag">&gt;</span>Skip to content<span class="tag">&lt;/a&gt;</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan Fokus & Skip Links</h4>
+                    <p><span class="highlight-key">:focus-visible</span> menampilkan ring fokus hanya untuk keyboard users (lebih baik daripada selalu menampilkan outline).</p>
+                    <p><span class="highlight-key">Skip links</span> memungkinkan pengguna keyboard melewati navigation panjang langsung ke content utama.</p>
+                    <div class="example-box">
+                        <strong>💡 Tip:</strong> Pastikan semua interactive elements (buttons, links, inputs) focusable dan memiliki visible focus state.
+                    </div>
+                </div>
+            </div>
+
+            <h3>3. Color Contrast & Reduced Motion</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Respect prefers-reduced-motion */</span><br>
+<span class="keyword">@media</span> (<span class="attr">prefers-reduced-motion</span>: <span class="string">reduce</span>) {<br>
+&nbsp;&nbsp;* { <span class="property">animation</span>: <span class="string">none</span> !important; <span class="property">transition</span>: <span class="string">none</span> !important; }<br>
+}<br>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan</h4>
+                    <p>Pastikan kontras warna memenuhi <span class="highlight-key">WCAG 2.1</span> (minimal 4.5:1 untuk teks normal; 3:1 untuk teks besar).</p>
+                    <p>Hormati preferensi pengguna untuk mengurangi motion: matikan animasi/transition bila diatur.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 27: Responsive Images & Performance -->
+        <section id="responsive-images">
+            <h2>📷 Responsive Images & Performance</h2>
+
+            <h3>1. picture, srcset & sizes</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="tag">&lt;picture&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">type</span>=<span class="string">"image/avif"</span> <span class="attr">srcset</span>=<span class="string">"img-400.avif 400w, img-800.avif 800w"</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">type</span>=<span class="string">"image/webp"</span> <span class="attr">srcset</span>=<span class="string">"img-400.webp 400w, img-800.webp 800w"</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="string">"img-800.jpg"</span> <span class="attr">srcset</span>=<span class="string">"img-400.jpg 400w, img-800.jpg 800w"</span> <span class="attr">sizes</span>=<span class="string">"(max-width: 600px) 100vw, 50vw"</span> <span class="attr">alt</span>=<span class="string">"Deskripsi gambar"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/picture&gt;</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan picture & srcset</h4>
+                    <p><span class="highlight-key">srcset</span> memberi browser pilihan resolution/size; <span class="highlight-key">sizes</span> memberitahu seberapa besar gambar akan ditampilkan.</p>
+                    <p><span class="highlight-key">picture</span> berguna untuk art direction (mengganti crop atau aspect pada breakpoint berbeda).</p>
+                    <div class="tip-box">
+                        <strong>⚡ Performance Tip:</strong> Serve next-gen formats (AVIF/WebP) dan gunakan responsive images untuk mengurangi bandwidth.
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Lazy-loading, format & CDN</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode HTML</h4>
+                    <code>
+<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="string">"hero.jpg"</span> <span class="attr">loading</span>=<span class="string">"lazy"</span> <span class="attr">decoding</span>=<span class="string">"async"</span> <span class="attr">alt</span>=<span class="string">"Hero"</span><span class="tag">&gt;</span>
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan</h4>
+                    <p><span class="highlight-key">loading="lazy"</span> menunda loading gambar sampai hampir terlihat di viewport (good for long pages).</p>
+                    <p><span class="highlight-key">decoding="async"</span> membantu rendering thread tidak terblokir.</p>
+                    <p>Gunakan CDN + compression + proper caching headers untuk performa produksi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Bonus: Tips & Tricks -->
+        <section>
+            <h2>🚀 Tips & Trik CSS</h2>
+            
+            <h3>Reset CSS (Best Practice)</h3>
+            <div class="code-explanation">
+                <div class="code-section">
+                    <h4>💻 Kode CSS</h4>
+                    <code>
+<span class="comment">/* Reset semua default browser */</span><br>
+* {<br>
+&nbsp;&nbsp;<span class="property">margin</span>: <span class="number">0</span>;<br>
+&nbsp;&nbsp;<span class="property">padding</span>: <span class="number">0</span>;<br>
+&nbsp;&nbsp;<span class="property">box-sizing</span>: <span class="string">border-box</span>;<br>
+}<br>
+<br>
+<span class="keyword">body</span> {<br>
+&nbsp;&nbsp;<span class="property">font-family</span>: <span class="string">'Segoe UI', sans-serif</span>;<br>
+&nbsp;&nbsp;<span class="property">line-height</span>: <span class="number">1.6</span>;<br>
+&nbsp;&nbsp;<span class="property">color</span>: <span class="string">#333</span>;<br>
+}
+                    </code>
+                </div>
+                <div class="explanation-section">
+                    <h4>📖 Penjelasan</h4>
+                    <p><span class="highlight-key">* (Universal Selector)</span> menargetkan SEMUA elemen di halaman.</p>
+                    <p>Setiap browser memiliki <span class="highlight-key">default margin dan padding</span> yang berbeda-beda.</p>
+                    <p>Reset CSS memastikan tampilan konsisten di semua browser.</p>
+                    <p><span class="highlight-key">box-sizing: border-box</span> membuat width/height include padding dan border.</p>
+                    <div class="tip-box">
+                        <strong>✅ Selalu buat reset CSS di awal file CSS Anda!</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Portal Pembelajaran HTML & CSS. Dibuat dengan ❤️ untuk pembelajaran web development.</p>
+        <p><small>Terus berkembang, terus belajar, raih masa depan yang cemerlang!</small></p>
+    </footer>
+
+    <script>
+        // Smooth scrolling untuk navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
